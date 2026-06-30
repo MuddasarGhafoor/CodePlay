@@ -1,0 +1,281 @@
+import { Project } from "..";
+
+export const demoControlPanel: Project = {
+  id: "demo-control-panel-2025",
+  slug: "demo-control-panel",
+  title: "Demo Control Panel",
+
+  shortDescription:
+    "A placeholder management interface showcasing different page layouts, reusable components, and sample content for development purposes.",
+
+  heroImage: "/codeplay.png",
+
+  techStack: [
+    "Framework One",
+    "Framework Two",
+    "Library Three",
+    "Library Four",
+    "Platform Five",
+    "Utility Six",
+    "Database Seven",
+    "Service Eight",
+  ],
+
+  year: 2025,
+  role: "Prototype Developer",
+  status: "completed",
+  featured: true,
+
+  liveUrl: "#",
+  githubUrl: "#",
+
+  longDescription:
+    "This project contains entirely placeholder information used to demonstrate a larger project page. All descriptions, screenshots, lists, and links are dummy content intended for UI testing before real project details are added.",
+
+  sections: [
+    {
+      id: "overview",
+      screenTitle: "Overview",
+
+      screenshot: "/codeplay.png",
+
+      blocks: [
+        {
+          type: "paragraph",
+          content: [
+            {
+              type: "text",
+              value:
+                "This overview section contains sample text designed to preview the appearance of long-form project descriptions. ",
+            },
+            {
+              type: "bold",
+              value: "Every sentence shown here is purely illustrative",
+            },
+            {
+              type: "text",
+              value: " and has no connection to an actual application.",
+            },
+          ],
+        },
+
+        {
+          type: "list",
+          items: [
+            [{ type: "text", value: "Example summary card" }],
+            [{ type: "text", value: "Placeholder statistics panel" }],
+            [{ type: "text", value: "Temporary navigation widgets" }],
+            [{ type: "text", value: "Illustrative information boxes" }],
+            [{ type: "text", value: "Sample notification area" }],
+          ],
+        },
+
+        {
+          type: "paragraph",
+          content: [
+            {
+              type: "text",
+              value: "A reusable interface can include ",
+            },
+            {
+              type: "highlight",
+              value: "highlighted placeholder text",
+            },
+            {
+              type: "text",
+              value: " together with a simple ",
+            },
+            {
+              type: "link",
+              value: "sample link",
+              href: "#",
+            },
+            {
+              type: "text",
+              value: ".",
+            },
+          ],
+        },
+
+        {
+          type: "linkBlock",
+          label: "Placeholder Documentation",
+          href: "#",
+        },
+
+        {
+          type: "callout",
+          variant: "success",
+          content: [
+            {
+              type: "text",
+              value:
+                "This success message exists only to demonstrate the callout component.",
+            },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "workspace",
+      screenTitle: "Workspace",
+
+      screenshot: "/codeplay.png",
+      imageOnRight: true,
+
+      blocks: [
+        {
+          type: "paragraph",
+          content: [
+            {
+              type: "text",
+              value:
+                "The workspace section illustrates another content arrangement with different spacing and alignment options for reusable layouts.",
+            },
+          ],
+        },
+
+        {
+          type: "list",
+          items: [
+            [{ type: "text", value: "Placeholder editor panel" }],
+            [{ type: "text", value: "Sample filter controls" }],
+            [{ type: "text", value: "Temporary content table" }],
+            [{ type: "text", value: "Mock action buttons" }],
+            [{ type: "text", value: "Example modal dialog" }],
+            [{ type: "text", value: "Reusable form elements" }],
+            [{ type: "text", value: "Illustrative dropdown menus" }],
+          ],
+        },
+
+        {
+          type: "paragraph",
+          content: [
+            {
+              type: "text",
+              value: "All interface sections are filled with ",
+            },
+            {
+              type: "bold",
+              value: "generic placeholder information",
+            },
+            {
+              type: "text",
+              value:
+                " to make it easier to evaluate the page before real content is available.",
+            },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "details",
+      screenTitle: "Details",
+
+      screenshot: "/codeplay.png",
+
+      blocks: [
+        {
+          type: "paragraph",
+          content: [
+            {
+              type: "text",
+              value:
+                "Additional notes and descriptions can be placed in this section to simulate documentation or implementation details.",
+            },
+          ],
+        },
+
+        {
+          type: "list",
+          items: [
+            [{ type: "text", value: "Placeholder detail one" }],
+            [{ type: "text", value: "Placeholder detail two" }],
+            [{ type: "text", value: "Placeholder detail three" }],
+            [{ type: "text", value: "Placeholder detail four" }],
+            [{ type: "text", value: "Placeholder detail five" }],
+          ],
+        },
+
+        {
+          type: "paragraph",
+          content: [
+            {
+              type: "text",
+              value:
+                "Every image shown throughout this project intentionally uses the same placeholder asset for consistency.",
+            },
+          ],
+        },
+
+        {
+          type: "callout",
+          variant: "info",
+          content: [
+            {
+              type: "text",
+              value:
+                "Informational callout included only for demonstrating visual styles.",
+            },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "summary",
+      screenTitle: "Summary",
+
+      screenshot: "/codeplay.png",
+      imageOnRight: true,
+
+      blocks: [
+        {
+          type: "paragraph",
+          content: [
+            {
+              type: "text",
+              value:
+                "The closing section summarizes the placeholder project and provides another opportunity to verify layout consistency.",
+            },
+          ],
+        },
+
+        {
+          type: "list",
+          items: [
+            [{ type: "text", value: "Reusable page sections" }],
+            [{ type: "text", value: "Consistent typography examples" }],
+            [{ type: "text", value: "Dummy screenshots" }],
+            [{ type: "text", value: "Placeholder hyperlinks" }],
+          ],
+        },
+
+        {
+          type: "paragraph",
+          content: [
+            {
+              type: "text",
+              value:
+                "Replace this content with actual project information whenever the implementation is complete.",
+            },
+          ],
+        },
+
+        {
+          type: "callout",
+          variant: "warning",
+          content: [
+            {
+              type: "text",
+              value:
+                "This project is entirely fictional and intended only for testing the project detail page.",
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
