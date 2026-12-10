@@ -26,13 +26,14 @@
 }
 
 .hero-section .hero-tagline {
-  font-size: 22px;
+  font-size: 26px;
+  font-weight: 500;
   color: var(--darkGrayColor);
 }
 
 .typedText {
   color: var(--primaryColor);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* the blinking caret after the typed word */
@@ -64,7 +65,9 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 25px;
-  margin: 6px 0;
+  /* on top of the hero gap, so the buttons stand apart from the text above
+     and the portfolio link below */
+  margin: 20px 0;
 }
 
 .quick-link a {
@@ -131,7 +134,6 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-top: 6px;
   padding: 7px 7px 7px 18px;
   border: var(--border);
   border-radius: 999px;
@@ -365,7 +367,7 @@
   }
 
   .hero-section .hero-tagline {
-    font-size: 19px;
+    font-size: 22px;
   }
 
   .hero-section .hero-desc {
@@ -374,6 +376,7 @@
 
   .quick-link {
     gap: 18px;
+    margin: 16px 0;
   }
 }
 
@@ -385,7 +388,7 @@
   }
 
   .hero-section .hero-tagline {
-    font-size: 17px;
+    font-size: 19px;
   }
 
   .hero-section .hero-desc {

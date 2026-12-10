@@ -14,11 +14,30 @@ export default function Navbar() {
   /* set when the cross is used, so hovering does not reopen the bar at once */
   const [held, setHeld] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const menuItems = [
     { name: "HOME", href: "/" },
     { name: "PROJECTS", href: "/projects" },
   ];
+
+  /* the open bar is as wide as its links, so adding or removing one needs no
+     css change; the observer also catches font loading and the phone sizes */
+  useEffect(() => {
+    const nav = navRef.current;
+    const list = listRef.current;
+    if (!nav || !list) return;
+
+    const measure = () => {
+      const width = Math.ceil(list.getBoundingClientRect().width);
+      nav.style.setProperty("--nav-links-width", `${width}px`);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, []);
 
   /* close when tapping or clicking anywhere else, or on escape */
   useEffect(() => {
@@ -82,7 +101,7 @@ export default function Navbar() {
         <i className={open ? "fa-solid fa-xmark" : "fa-solid fa-bars"}></i>
       </button>
 
-      <ul className="navlist">
+      <ul className="navlist" ref={listRef}>
         {menuItems.map((item) => (
           <li
             key={item.href}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import TypingHero from '@/components/TypingHero';
 
 /* what the rotating line under the wordmark cycles through */
-const buildWords = ["web apps", "mobile apps", "ML models"];
+const buildWords = ["Web Apps", "Mobile Apps", "Desktop Apps"];
 
 export default function Home() {
   return (
@@ -28,6 +28,16 @@ export default function Home() {
               Projects
             </button>
           </Link>
+          {/* MiniWeb is its own site now, so this leaves CodePlay */}
+          <a
+            href="https://muddasarghafoor.github.io/Mini-Web/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <button className="button">
+              MiniWeb
+            </button>
+          </a>
         </div>
 
         <a

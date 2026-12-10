@@ -51,8 +51,10 @@
 }
 
 /* ________ Navbar open state ________ */
+/* the closed 50px button plus the links, measured in Navbar.tsx; the fallback
+   only applies before the page has loaded */
 .navbar.is-open {
-  width: 290px;
+  width: calc(50px + var(--nav-links-width, 140px));
   border-color: var(--primaryColor);
 }
 
@@ -90,10 +92,6 @@
     top: 10px;
     left: 68px;
     max-width: calc(100vw - 78px);
-  }
-
-  .navbar.is-open {
-    width: 258px;
   }
 
   .navlist {
