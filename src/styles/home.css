@@ -14,15 +14,49 @@
   max-width: 620px;
 }
 
-.title {
-  font-size: 54px;
-  font-weight: 700;
-  letter-spacing: 1px;
+/* ________ Wordmark and rotating line ________ */
+.hero-title {
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  /* letter-spacing also trails the last letter, this evens it out so the word sits centred */
+  padding-left: 0.12em;
+  color: var(--whiteColor);
 }
 
-.title span {
+.hero-section .hero-tagline {
+  font-size: 22px;
+  color: var(--darkGrayColor);
+}
+
+.typedText {
   color: var(--primaryColor);
-  font-weight: 900;
+  font-weight: 600;
+}
+
+/* the blinking caret after the typed word */
+.typedText::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero-section .hero-desc {
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .quick-link {
@@ -92,31 +126,59 @@
   scale: 0.7;
 }
 
-.social {
-  display: flex;
-  flex-direction: column;
+/* ________ Portfolio link ________ */
+.portfolio-cta {
+  display: inline-flex;
   align-items: center;
   gap: 12px;
-}
-
-.icons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
-}
-
-.social-link {
+  margin-top: 6px;
+  padding: 7px 7px 7px 18px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--transparentColor);
+  backdrop-filter: blur(12px);
   color: var(--textColor);
-  font-size: 1.8rem;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-decoration: none;
   transition: var(--transition);
 }
 
-.social-link:hover {
+.portfolio-cta-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surfaceStrongColor);
   color: var(--primaryColor);
-  transform: translateY(-3px);
+  font-size: 12px;
+  transition: var(--transition);
 }
 
+/* the arrow points out to the top right, and turns to face forward on hover */
+.portfolio-cta-icon i {
+  transform: rotate(45deg);
+  transition: var(--transition);
+}
+
+.portfolio-cta:hover {
+  border-color: var(--primaryColor);
+  color: var(--whiteColor);
+}
+
+.portfolio-cta:hover .portfolio-cta-icon {
+  background: var(--primaryColor);
+  color: #fff;
+}
+
+.portfolio-cta:hover .portfolio-cta-icon i {
+  transform: rotate(90deg);
+}
+
+/* the plain text link, used for "More Projects" on the project pages */
 .portfolio-link {
   align-items: center;
   gap: 10px;
@@ -298,34 +360,35 @@
     padding: 15px;
   }
 
-  .title {
-    font-size: 38px;
+  .hero-title {
+    font-size: 48px;
   }
 
-  .hero-section p {
+  .hero-section .hero-tagline {
+    font-size: 19px;
+  }
+
+  .hero-section .hero-desc {
     font-size: 14px;
   }
 
   .quick-link {
     gap: 18px;
   }
-
-  .social-link {
-    font-size: 1.5rem;
-  }
-
-  .icons {
-    gap: 20px;
-  }
 }
 
 @media screen and (max-width: 480px) {
-  .title {
-    font-size: 28px;
-    letter-spacing: 0;
+  .hero-title {
+    font-size: 38px;
+    letter-spacing: 0.08em;
+    padding-left: 0.08em;
   }
 
-  .hero-section p {
+  .hero-section .hero-tagline {
+    font-size: 17px;
+  }
+
+  .hero-section .hero-desc {
     font-size: 13px;
   }
 
@@ -340,12 +403,12 @@
     height: 46px;
   }
 
-  .social-link {
-    font-size: 1.35rem;
-  }
-
   .portfolio-link {
     font-size: 14px;
+  }
+
+  .portfolio-cta {
+    font-size: 13px;
   }
 }
 

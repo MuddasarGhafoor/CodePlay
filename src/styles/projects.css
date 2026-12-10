@@ -146,7 +146,7 @@
 
 .dropdown-option:hover {
   color: var(--textColor);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--surfaceStrongColor);
 }
 
 .dropdown-option.is-active {
@@ -227,7 +227,7 @@
   padding: 4px 12px;
   border-radius: 20px;
   border: var(--border);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surfaceColor);
   color: var(--darkGrayColor);
   font-size: 11px;
   letter-spacing: 1px;

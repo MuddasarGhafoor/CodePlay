@@ -1,69 +1,56 @@
-// components/TypingHero.tsx
-'use client';
+"use client";
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
-export default function TypingHero() {
+interface TypingHeroProps {
+  /* typed one after another, then the list starts again */
+  words: string[];
+}
+
+const TYPE_SPEED = 120;
+const DELETE_SPEED = 60;
+const HOLD_TIME = 1800;
+const PAUSE_BEFORE_NEXT = 500;
+
+export default function TypingHero({ words }: TypingHeroProps) {
   const textRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (!textRef.current) return;
-
     const element = textRef.current;
+    if (!element || words.length === 0) return;
+
+    let wordIndex = 0;
     let charIndex = 0;
-    let stringIndex = 0;
     let isDeleting = false;
-    let timeout: NodeJS.Timeout;
+    /* every timer goes through this one handle, so leaving the page stops the loop */
+    let timeout: ReturnType<typeof setTimeout>;
 
-    const strings = [
-      "CODEPLAY"
-    ];
+    const tick = () => {
+      const word = words[wordIndex];
 
-    const typeSpeed = 120;
-    const deleteSpeed = 60;
-    const delayBetweenStrings = 1800;
-
-    function type() {
-      const currentString = strings[stringIndex];
-
-      if (!isDeleting && charIndex < currentString.length) {
-        element.innerHTML = currentString.substring(0, charIndex + 1);
+      if (!isDeleting && charIndex < word.length) {
         charIndex++;
-        timeout = setTimeout(type, typeSpeed + Math.random() * 40);
-      }
-      else if (isDeleting && charIndex > 0) {
-        element.innerHTML = currentString.substring(0, charIndex - 1);
+        element.textContent = word.substring(0, charIndex);
+        timeout = setTimeout(tick, TYPE_SPEED + Math.random() * 40);
+      } else if (!isDeleting) {
+        isDeleting = true;
+        timeout = setTimeout(tick, HOLD_TIME);
+      } else if (charIndex > 0) {
         charIndex--;
-        timeout = setTimeout(type, deleteSpeed);
-      }
-      else if (!isDeleting && charIndex === currentString.length) {
-        if (stringIndex === strings.length - 1) {
-          setTimeout(() => {
-            isDeleting = true;
-            type();
-          }, delayBetweenStrings);
-        } else {
-          setTimeout(() => {
-            isDeleting = true;
-            type();
-          }, delayBetweenStrings);
-        }
-      }
-      else if (isDeleting && charIndex === 0) {
+        element.textContent = word.substring(0, charIndex);
+        timeout = setTimeout(tick, DELETE_SPEED);
+      } else {
         isDeleting = false;
-        stringIndex = (stringIndex + 1) % strings.length;
-        timeout = setTimeout(type, 500);
+        wordIndex = (wordIndex + 1) % words.length;
+        timeout = setTimeout(tick, PAUSE_BEFORE_NEXT);
       }
-    }
-
-    type();
-
-    return () => {
-      clearTimeout(timeout);
     };
-  }, []);
 
-  return (
-    <span ref={textRef} className="typedText"></span>
-  );
+    tick();
+
+    return () => clearTimeout(timeout);
+  }, [words]);
+
+  /* screen readers get the full sentence from the parent's label instead */
+  return <span ref={textRef} className="typedText" aria-hidden="true"></span>;
 }

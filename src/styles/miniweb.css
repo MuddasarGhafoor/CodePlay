@@ -79,7 +79,7 @@
   border-radius: 20px;
   border: var(--border);
   background: rgba(0, 0, 0, 0.6);
-  color: var(--whiteColor);
+  color: #fff; /* sits on a dark badge over the thumbnail, in either theme */
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;

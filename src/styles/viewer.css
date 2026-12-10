@@ -138,7 +138,7 @@
   height: 100%;
   border: none;
   display: block;
-  background: var(--whiteColor);
+  background: #fff; /* mini sites expect a plain white page, in either theme */
 }
 
 /* only the viewer chrome shrinks on phones, the mini site itself is untouched */

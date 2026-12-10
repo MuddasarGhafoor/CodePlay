@@ -1,13 +1,26 @@
 import Link from "next/link";
 import TypingHero from '@/components/TypingHero';
 
+/* what the rotating line under the wordmark cycles through */
+const buildWords = ["web apps", "mobile apps", "mini webs", "ML models"];
 
 export default function Home() {
   return (
     <div>
       <div className="hero-section">
-        <h1 className="title">Welcome, It's <TypingHero /></h1>
-        <p>A Gallery of Web Projects and single page website templates...</p>
+        <h1 className="hero-title">CODEPLAY</h1>
+
+        <p
+          className="hero-tagline"
+          aria-label={`I build ${buildWords.slice(0, -1).join(", ")} and ${buildWords.at(-1)}`}
+        >
+          I build <TypingHero words={buildWords} />
+        </p>
+
+        <p className="hero-desc">
+          A growing collection of everything I build, from single-page MiniWebs
+          to full web and mobile apps, with machine learning and more on the way.
+        </p>
 
         <div className="quick-link">
           <Link href="/projects">
@@ -22,28 +35,17 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="social">
-          <p>Follow me here</p>
-          <div className="icons">
-            <a href="https://www.linkedin.com/in/muddasar-ali-ghafoor" target="_blank" aria-label="LinkedIn" className="social-link">
-              <i className="fab fa-linkedin-in"></i>
-            </a>
-            <a href="https://github.com/MuddasarGhafoor" target="_blank" aria-label="GitHub" className="social-link">
-              <i className="fab fa-github"></i>
-            </a>
-            <a href="https://www.instagram.com/muddasaralighafoor/" target="_blank" aria-label="Instagram" className="social-link">
-              <i className="fab fa-instagram"></i>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61574487827038" target="_blank" aria-label="Facebook" className="social-link">
-              <i className="fab fa-facebook"></i>
-            </a>
-          </div>
-        </div>
-        <p>
-          <a href="https://muddasar-ali.vercel.app/" target="_blank" aria-label="Portfolio" className="portfolio-link">
-            Explore My Portfolio
-          </a>
-        </p>
+        <a
+          href="https://muddasar-ali.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="portfolio-cta"
+        >
+          Explore my portfolio
+          <span className="portfolio-cta-icon" aria-hidden="true">
+            <i className="fa-solid fa-arrow-up"></i>
+          </span>
+        </a>
       </div>
 
 

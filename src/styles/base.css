@@ -27,9 +27,49 @@
 
   --transparentColor: rgba(15, 18, 22, 0.7);
 
+  --gridColor: #232627;
+  /* faint fills and lines laid over the background */
+  --surfaceColor: rgba(255, 255, 255, 0.03);
+  --surfaceStrongColor: rgba(255, 255, 255, 0.06);
+  --lineColor: rgba(255, 255, 255, 0.25);
+
   --border: 1px solid rgba(255, 255, 255, 0.2);
   --transition: all 0.3s ease-in-out;
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* native controls such as inputs and scrollbars follow the theme */
+  color-scheme: dark;
+}
+
+/* ________ Light theme ________
+   set by the theme toggle (see lib/theme.ts). the site reads --whiteColor as
+   "strongest text" and --blackColor as "plainest background", so the two swap
+   here, and everything built on them follows */
+:root[data-theme="light"] {
+  --bgColor: rgb(248, 248, 250);
+  --textColor: rgb(24, 24, 27);
+  --cardColor: rgb(255, 255, 255);
+
+  /* deeper plum and blue, the bright ones are unreadable on white */
+  --secondaryColor: rgb(142, 52, 160);
+  --tertiaryColor: rgb(0, 122, 194);
+
+  --lightGrayColor: rgb(30, 30, 34);
+  --darkGrayColor: rgb(92, 92, 102);
+
+  --blackColor: rgb(255, 255, 255);
+  --whiteColor: rgb(10, 10, 12);
+
+  --transparentColor: rgba(255, 255, 255, 0.75);
+
+  --gridColor: #e9e9ee;
+  --surfaceColor: rgba(0, 0, 0, 0.03);
+  --surfaceStrongColor: rgba(0, 0, 0, 0.05);
+  --lineColor: rgba(0, 0, 0, 0.2);
+
+  --border: 1px solid rgba(0, 0, 0, 0.12);
+
+  color-scheme: light;
 }
 
 ::selection {
@@ -67,7 +107,10 @@ p {
 .body {
   width: 100%;
   min-height: 100vh;
-  background-image: linear-gradient(#232627, transparent 1px), linear-gradient(90deg, #232627, transparent 1px);
+  /* a column, so the page content can stretch and push the footer to the bottom */
+  display: flex;
+  flex-direction: column;
+  background-image: linear-gradient(var(--gridColor), transparent 1px), linear-gradient(90deg, var(--gridColor), transparent 1px);
   background-size: 15px 15px, 15px 15px;
   background-position: center center, center center;
 }
@@ -77,8 +120,9 @@ p {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  /* clears the floating navbar and leaves the home hero vertically centred */
-  min-height: calc(100vh - 150px);
+  /* fills the screen between the floating navbar and the footer, which keeps
+     the home hero vertically centred */
+  flex: 1 0 auto;
   margin: 90px 0 60px 0;
 }
 

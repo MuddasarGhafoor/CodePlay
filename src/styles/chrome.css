@@ -61,3 +61,115 @@
     font-size: 13px;
   }
 }
+
+
+/* ________ Theme Toggle ________ */
+/* the same 50px circle as the menu button, sitting just to its left */
+.theme-toggle {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 50%;
+  border: var(--border);
+  backdrop-filter: blur(12px);
+  background: var(--transparentColor);
+  color: var(--darkGrayColor);
+  font-size: 16px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.theme-toggle:hover {
+  color: var(--whiteColor);
+  border-color: var(--primaryColor);
+}
+
+/* the icon shows the theme a click switches to: the sun in dark, the moon in light.
+   scoped to .theme-toggle so it outranks Font Awesome's own display rule */
+.theme-toggle .theme-icon-moon,
+[data-theme="light"] .theme-toggle .theme-icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .theme-icon-moon {
+  display: inline-block;
+}
+
+@media screen and (max-width: 480px) {
+  .theme-toggle {
+    top: 10px;
+    left: 10px;
+  }
+}
+
+
+/* ________ Social Links ________ */
+/* small screens: a footer at the end of every page, under a separator line */
+.social-bar {
+  width: 100%;
+  padding: 22px 20px 26px;
+  border-top: var(--border);
+}
+
+.social-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.social-link {
+  display: block;
+  color: var(--darkGrayColor);
+  font-size: 1.25rem;
+  transition: var(--transition);
+}
+
+.social-link:hover {
+  color: var(--primaryColor);
+  transform: translateY(-3px);
+}
+
+/* large screens: a slim rail fixed to the left edge, in line with the theme
+   button above it, with a line running down to the bottom of the screen.
+   1280px leaves the 1100px project pages clear of it */
+@media screen and (min-width: 1280px) {
+  .social-bar {
+    position: fixed;
+    left: 12px;
+    bottom: 0;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    width: 50px;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .social-list {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .social-link {
+    font-size: 1.1rem;
+  }
+
+  .social-bar::after {
+    content: "";
+    width: 1px;
+    height: 90px;
+    background: var(--darkGrayColor);
+    opacity: 0.4;
+  }
+}
