@@ -1,0 +1,351 @@
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* the global p margin makes the hero spacing uneven, the gap owns it here */
+.hero-section p {
+  margin: 0;
+  max-width: 620px;
+}
+
+.title {
+  font-size: 54px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.title span {
+  color: var(--primaryColor);
+  font-weight: 900;
+}
+
+.quick-link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin: 6px 0;
+}
+
+.quick-link a {
+  text-decoration: none;
+}
+
+.quick-link .button {
+  position: relative;
+  min-width: 120px;
+  height: 40px;
+  color: var(--whiteColor);
+  background: var(--blackColor);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  border: none;
+  padding: 12px;
+  gap: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.quick-link .button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: -4px;
+  top: -1px;
+  margin: auto;
+  width: 128px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(-45deg, var(--tertiaryColor) 0%, var(--primaryColor) 100%);
+  z-index: -10;
+  pointer-events: none;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.quick-link .button::after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(-45deg, var(--primaryColor) 0%, var(--secondaryColor) 100%);
+  transform: translate3d(0, 0, 0) scale(0.95);
+  filter: blur(20px);
+}
+
+.quick-link .button:hover::after {
+  filter: blur(30px);
+}
+
+.quick-link .button:hover::before {
+  transform: rotate(-180deg);
+}
+
+.quick-link .button:active::before {
+  scale: 0.7;
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.social-link {
+  color: var(--textColor);
+  font-size: 1.8rem;
+  transition: var(--transition);
+}
+
+.social-link:hover {
+  color: var(--primaryColor);
+  transform: translateY(-3px);
+}
+
+.portfolio-link {
+  align-items: center;
+  gap: 10px;
+  background-color: transparent;
+  color: var(--tertiaryColor);
+  cursor: pointer;
+  display: flex;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  outline: 0;
+  border: 0;
+}
+
+.portfolio-link:before {
+  background-color: var(--whiteColor);
+  content: "";
+  display: inline-block;
+  height: 1px;
+  transition: var(--transition);
+  width: 0;
+}
+
+.portfolio-link:hover:before {
+  background-color: var(--whiteColor);
+  width: 50px;
+}
+
+/* 
+
+.heading {
+  display: flex;
+  justify-content: center;
+  margin: 0 20px;
+  font-size: 32px;
+}
+
+.skills-section,
+.services-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  gap: 20px;
+}
+
+.skills {
+  background-color: var(--cardColor);
+  border: 1px dotted var(--whiteColor);
+  width: 220px;
+  min-height: 200px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.skills:hover {
+  transform: scale(1.05);
+}
+
+.skills .title {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  font-size: 18px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--primaryColor);
+  width: 100%;
+  z-index: 100;
+  border-top: 2px solid var(--whiteColor);
+}
+
+.skills .skill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: start;
+  align-items: center;
+  margin: 10px;
+  padding: 20px 10px;
+}
+
+.skills span {
+  border: 1px solid var(--whiteColor);
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  transition: var(--transition);
+}
+
+.skills span:hover {
+  transform: scale(1.1);
+}
+
+.card {
+  width: 220px;
+  height: 250px;
+  padding: 20px 10px;
+  border-radius: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  place-content: center;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--cardColor);
+}
+
+.card:hover::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  background-image: linear-gradient(180deg, var(--tertiaryColor), var(--primaryColor));
+  height: 130%;
+  animation: rotBGimg 5s linear infinite;
+  transition: all 0.2s linear;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  width: 100px;
+  background-image: linear-gradient(180deg, var(--tertiaryColor), var(--primaryColor));
+  height: 130%;
+  animation: rotBGimg 5s linear infinite;
+  transition: all 0.2s linear;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  background: var(--cardColor);
+  inset: 5px;
+  border-radius: 15px;
+}
+
+@keyframes rotBGimg {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.card h2 {
+  z-index: 1;
+  color: var(--whiteColor);
+  font-size: 20px;
+  min-height: 30%;
+}
+
+.card p {
+  z-index: 1;
+}
+
+.card:hover {
+  transform: scale(1.05);
+} 
+  
+*/
+
+
+@media screen and (max-width: 768px) {
+  .hero-section {
+    gap: 14px;
+    padding: 15px;
+  }
+
+  .title {
+    font-size: 38px;
+  }
+
+  .hero-section p {
+    font-size: 14px;
+  }
+
+  .quick-link {
+    gap: 18px;
+  }
+
+  .social-link {
+    font-size: 1.5rem;
+  }
+
+  .icons {
+    gap: 20px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .title {
+    font-size: 28px;
+    letter-spacing: 0;
+  }
+
+  .hero-section p {
+    font-size: 13px;
+  }
+
+  .quick-link .button {
+    min-width: 105px;
+    height: 38px;
+  }
+
+  /* the glow sits behind the button, so it tracks the smaller size */
+  .quick-link .button::before {
+    width: 113px;
+    height: 46px;
+  }
+
+  .social-link {
+    font-size: 1.35rem;
+  }
+
+  .portfolio-link {
+    font-size: 14px;
+  }
+}
+

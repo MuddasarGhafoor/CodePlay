@@ -19,16 +19,61 @@ export const demoProject: Project = {
     "Technology Six",
   ],
 
-  year: 2025,
+  date: "2025-11-08",
+  category: "Web App",
   role: "Demo Developer",
   status: "completed",
-  featured: true,
 
   liveUrl: "#",
   githubUrl: "#",
 
-  longDescription:
-    "This is a completely dummy project created to demonstrate how project pages are structured. All text, screenshots, links, and descriptions are placeholders intended only for development and UI testing.",
+  tagline:
+    "A placeholder build used to demonstrate how a full project case study reads from top to bottom.",
+
+  demoVideo: "/videos/demo-project.mp4",
+
+  problem: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "The client had no single place to view their work, and every request arrived through a different channel with no record of what was agreed." }],
+    },
+  ],
+
+  solution: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "A single interface that collects the work in one place, with a clear record of every request and its current state." }],
+    },
+  ],
+
+  overview: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "Everything on this page is placeholder copy. It exists so the layout, spacing and section order can be judged before the real write up is added." }],
+    },
+  ],
+
+  metrics: [
+    { label: "Load time", value: "0.9s" },
+    { label: "Lighthouse", value: "98" },
+    { label: "Screens built", value: "24" },
+    { label: "Delivery", value: "6 weeks" },
+  ],
+
+  deliverables: [
+    { title: "Responsive interface", description: "Every screen laid out for phone, tablet and desktop." },
+    { title: "Component library", description: "Reusable pieces the team can extend without redesigning." },
+    { title: "Documentation", description: "A written handover covering setup, structure and deployment." },
+    { title: "Deployment pipeline", description: "Automated builds so a push reaches production safely." },
+  ],
+
+  gallery: [
+    { src: "/thumbnail/25_Calculator.png", caption: "Calculator" },
+    { src: "/thumbnail/33_Quiz_App.png", caption: "Quiz App" },
+    { src: "/thumbnail/36_Weather_App.png", caption: "Weather App" },
+    { src: "/thumbnail/42_Note_App.png", caption: "Note App" },
+    { src: "/thumbnail/49_Image_gallery.png", caption: "Image gallery" },
+  ],
 
   sections: [
     {

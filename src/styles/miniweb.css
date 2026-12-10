@@ -1,0 +1,248 @@
+/* ________ MiniWeb Page ________ */
+.miniweb-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 95%;
+}
+
+.miniweb-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  width: 100%;
+  max-width: 1180px;
+}
+
+.miniweb-card {
+  display: grid;
+  grid-template-columns: 220px auto;
+  min-height: 190px;
+  border-radius: 10px;
+  background: var(--bgColor);
+  border: var(--border);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.miniweb-card:hover {
+  border-color: var(--primaryColor);
+  box-shadow: 0 6px 20px rgba(138, 43, 226, 0.15);
+  transform: translateY(-4px);
+}
+
+/* the card jumped to from the dropdown, marked while it scrolls into view */
+.miniweb-card.is-highlighted {
+  border-color: var(--primaryColor);
+  animation: card-pulse 1.2s ease-in-out 2;
+}
+
+.miniweb-card.is-highlighted .img-box {
+  filter: grayscale(0);
+}
+
+@keyframes card-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(138, 43, 226, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 0 4px rgba(138, 43, 226, 0.25);
+  }
+}
+
+/* the right hand card of every row mirrors the left one */
+.miniweb-card:nth-child(even) {
+  grid-template-columns: auto 220px;
+}
+
+.miniweb-card:nth-child(even) .card-img {
+  order: 2;
+  border-radius: 0 10px 10px 0;
+}
+
+.card-img {
+  position: relative;
+  border-radius: 10px 0 0 10px;
+  overflow: hidden;
+}
+
+.card-number {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: var(--border);
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--whiteColor);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.img-box {
+  width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1);
+  transition: var(--transition);
+}
+
+.miniweb-card:hover .img-box {
+  filter: grayscale(0);
+  transform: scale(1.1);
+}
+
+/* touch screens never hover, so they keep the colour */
+@media (hover: none) {
+  .img-box {
+    filter: grayscale(0);
+  }
+}
+
+.card-content {
+  padding: 15px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* the description already carries its own margin, so no extra gap here */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: var(--border);
+}
+
+.card-title {
+  font-size: 24px;
+  color: var(--whiteColor);
+  letter-spacing: 2px;
+}
+
+.card-desc {
+  color: var(--darkGrayColor);
+  font-size: 14px;
+  margin: 10px 0px;
+}
+
+/* ________ View link ________ */
+.card-view {
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  color: var(--tertiaryColor);
+  cursor: pointer;
+  display: flex;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  outline: 0;
+  border: 0;
+}
+
+.card-view:before {
+  background-color: var(--whiteColor);
+  content: "";
+  display: inline-block;
+  height: 1px;
+  margin-right: 10px;
+  transition: var(--transition);
+  width: 0;
+}
+
+.card-view:hover:before {
+  background-color: var(--whiteColor);
+  width: 50px;
+}
+.tech-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tech-icons i {
+  font-size: 22px;
+  color: var(--whiteColor);
+  transition: var(--transition);
+}
+
+.tech-icons i:hover {
+  color: var(--primaryColor);
+  transform: scale(1.15);
+}
+
+/* below this the two columns squeeze the text too much, so drop back to one */
+@media screen and (max-width: 1200px) {
+  .miniweb-cards,
+  .miniweb-page .filter-bar {
+    max-width: 880px;
+  }
+
+  .miniweb-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .miniweb-card,
+  .miniweb-card:nth-child(even) {
+    grid-template-columns: 285px auto;
+  }
+
+  .miniweb-card:nth-child(even) .card-img {
+    order: 0;
+    border-radius: 10px 0 0 10px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .miniweb-cards,
+  .miniweb-page .filter-bar {
+    width: 90%;
+  }
+
+  .miniweb-card,
+  .miniweb-card:nth-child(even) {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .card-img {
+    width: 50%;
+    height: 200px;
+    margin: 10px auto;
+    border-radius: 10px;
+  }
+
+  .img-box {
+    height: 100%;
+  }
+
+  .card-content {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 15px 15px 15px;
+  }
+
+  .tech-icons i {
+    font-size: 20px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .card-img {
+    width: 80%;
+  }
+}

@@ -3,3 +3,11 @@
 /out/
 /build
 .env*
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

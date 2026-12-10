@@ -19,16 +19,59 @@ export const sampleWorkspace: Project = {
     "Service Zeta",
   ],
 
-  year: 2025,
+  date: "2025-06-20",
+  category: "Dashboard",
   role: "UI Prototype Developer",
   status: "completed",
-  featured: true,
 
   liveUrl: "#",
   githubUrl: "#",
 
-  longDescription:
-    "This placeholder project exists purely to test page layouts and reusable content structures. Every description, list item, image, and link is intentionally generic and can be replaced with real project information later.",
+  tagline:
+    "A fictional workspace tool built to show how layouts and reusable sections hold together.",
+
+  problem: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "Work was tracked across scattered spreadsheets, so nobody could say what state a task was actually in." }],
+    },
+  ],
+
+  solution: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "One shared workspace where every task has an owner, a state and a history that anyone can read." }],
+    },
+  ],
+
+  overview: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "Everything on this page is placeholder copy. It exists so the layout, spacing and section order can be judged before the real write up is added." }],
+    },
+  ],
+
+  metrics: [
+    { label: "Tasks tracked", value: "1.2k" },
+    { label: "Time saved", value: "40%" },
+    { label: "Active users", value: "85" },
+    { label: "Uptime", value: "99.9%" },
+  ],
+
+  deliverables: [
+    { title: "Task board", description: "Drag and drop states with instant updates for everyone." },
+    { title: "Role permissions", description: "Separate access for owners, editors and viewers." },
+    { title: "Activity history", description: "A readable trail of who changed what and when." },
+    { title: "Export tools", description: "One click export for reporting outside the app." },
+  ],
+
+  gallery: [
+    { src: "/thumbnail/24_ToDo_List.png", caption: "ToDo List" },
+    { src: "/thumbnail/30_Accordion.png", caption: "Accordion" },
+    { src: "/thumbnail/44_Clock.png", caption: "Clock" },
+    { src: "/thumbnail/57_Word_Counter.png", caption: "Word Counter" },
+    { src: "/thumbnail/19_Product_Card.png", caption: "Product Card" },
+  ],
 
   sections: [
     {

@@ -1,0 +1,310 @@
+/* ________ Projects Page ________ */
+.project-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 95%;
+}
+
+.project-image {
+  object-fit: cover;
+  object-position: center;
+  transition: var(--transition);
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.1);
+}
+
+/* ________ Search and filters ________ */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 0 28px 0;
+}
+
+/* the bar lines up with the two column card grid */
+.miniweb-page .filter-bar {
+  max-width: 1180px;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 240px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: var(--border);
+  background: var(--bgColor);
+  color: var(--textColor);
+  font-family: var(--font);
+  font-size: 14px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-box::placeholder {
+  color: var(--darkGrayColor);
+}
+
+.search-box:focus {
+  border-color: var(--primaryColor);
+}
+
+/* ________ Dropdown ________ */
+.dropdown {
+  position: relative;
+  min-width: 190px;
+}
+
+.dropdown-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: var(--border);
+  background: var(--bgColor);
+  color: var(--textColor);
+  font-family: var(--font);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition);
+}
+
+.dropdown-btn:hover,
+.dropdown.is-open .dropdown-btn {
+  border-color: var(--primaryColor);
+}
+
+.dropdown-btn span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dropdown-placeholder {
+  color: var(--darkGrayColor);
+}
+
+.dropdown-btn i {
+  font-size: 11px;
+  color: var(--darkGrayColor);
+  transition: var(--transition);
+}
+
+.dropdown.is-open .dropdown-btn i {
+  color: var(--primaryColor);
+  transform: rotate(180deg);
+}
+
+.dropdown-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  max-height: 260px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+  border-radius: 8px;
+  border: var(--border);
+  backdrop-filter: blur(12px);
+  background: var(--transparentColor);
+}
+
+.dropdown-list::-webkit-scrollbar {
+  display: none;
+}
+
+.dropdown-option {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--darkGrayColor);
+  font-family: var(--font);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.dropdown-option:hover {
+  color: var(--textColor);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dropdown-option.is-active {
+  color: var(--whiteColor);
+  background: var(--primaryColor);
+}
+
+.empty-message {
+  margin: 40px 20px;
+}
+
+/* ________ Project cards ________ */
+.projects-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  border-radius: 10px;
+  background: var(--bgColor);
+  border: var(--border);
+  overflow: hidden;
+}
+
+.project-img {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.project-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.project-meta {
+  color: var(--darkGrayColor);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.meta-sep {
+  color: var(--primaryColor);
+}
+
+.project-title {
+  font-size: 24px;
+  color: var(--whiteColor);
+  letter-spacing: 2px;
+}
+
+.project-desc {
+  color: var(--darkGrayColor);
+  font-size: 14px;
+  margin: 0;
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 5px 0;
+}
+
+.tech-tag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--darkGrayColor);
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: var(--transition);
+}
+
+.tech-tag:hover {
+  color: var(--textColor);
+  border-color: var(--primaryColor);
+}
+
+/* ________ Explore link ________ */
+.explore-btn {
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  color: var(--tertiaryColor);
+  cursor: pointer;
+  display: flex;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  outline: 0;
+  border: 0;
+  margin-top: 5px;
+}
+
+.explore-btn:before {
+  background-color: var(--whiteColor);
+  content: "";
+  display: inline-block;
+  height: 1px;
+  margin-right: 10px;
+  transition: var(--transition);
+  width: 0;
+}
+
+.explore-btn:hover:before {
+  width: 50px;
+}
+
+
+@media screen and (max-width: 768px) {
+  .dropdown {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .project-card {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .project-img {
+    height: 180px;
+  }
+
+  .project-content {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .project-title {
+    font-size: 20px;
+  }
+
+  .project-desc {
+    font-size: 13px;
+  }
+
+  .tech-tag {
+    padding: 4px 10px;
+    font-size: 10px;
+  }
+
+  .explore-btn {
+    font-size: 14px;
+  }
+}
+

@@ -19,16 +19,59 @@ export const showcaseProject: Project = {
     "Tool Zeta",
   ],
 
-  year: 2025,
+  date: "2025-02-15",
+  category: "Landing Page",
   role: "UI Demonstration",
   status: "completed",
-  featured: true,
 
   liveUrl: "#",
   githubUrl: "#",
 
-  longDescription:
-    "This project is entirely composed of placeholder content. It exists solely to preview the appearance of project pages, allowing layouts, typography, screenshots, and reusable components to be tested before real content is introduced.",
+  tagline:
+    "A marketing build used to show how a landing page carries a story from headline to call to action.",
+
+  problem: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "The existing page explained the product in dense paragraphs, and visitors left before reaching the sign up." }],
+    },
+  ],
+
+  solution: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "A rebuilt page that leads with the outcome, proves it with detail, and keeps one clear action in view." }],
+    },
+  ],
+
+  overview: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "Everything on this page is placeholder copy. It exists so the layout, spacing and section order can be judged before the real write up is added." }],
+    },
+  ],
+
+  metrics: [
+    { label: "Bounce rate", value: "-32%" },
+    { label: "Sign ups", value: "+2.4x" },
+    { label: "Page weight", value: "410kb" },
+    { label: "Build time", value: "3 weeks" },
+  ],
+
+  deliverables: [
+    { title: "Landing page", description: "A single scrolling page written around one action." },
+    { title: "Motion pass", description: "Restrained animation that guides rather than distracts." },
+    { title: "Asset set", description: "Optimised images and icons sized for every breakpoint." },
+    { title: "Analytics hooks", description: "Events wired so each section can be measured." },
+  ],
+
+  gallery: [
+    { src: "/thumbnail/13_Article_Preview_Card.png", caption: "Article Preview Card" },
+    { src: "/thumbnail/20_NFT_Card.png", caption: "NFT Card" },
+    { src: "/thumbnail/17_Teacher_Card.png", caption: "Teacher Card" },
+    { src: "/thumbnail/08_Menu_Cards.png", caption: "Menu Cards" },
+    { src: "/thumbnail/58_Card.png", caption: "Card" },
+  ],
 
   sections: [
     {

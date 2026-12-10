@@ -1,0 +1,63 @@
+/* ________ Scroll Progress ________ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  width: 100%;
+  height: 3px;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primaryColor), var(--tertiaryColor));
+}
+
+
+/* ________ Back To Top ________ */
+.scroll-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: var(--border);
+  backdrop-filter: blur(12px);
+  background: var(--transparentColor);
+  color: var(--darkGrayColor);
+  font-size: 15px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: var(--transition);
+}
+
+.scroll-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top.is-visible:hover {
+  color: var(--whiteColor);
+  border-color: var(--primaryColor);
+  transform: translateY(-3px);
+}
+
+@media screen and (max-width: 768px) {
+  .scroll-top {
+    right: 15px;
+    bottom: 15px;
+    width: 38px;
+    height: 38px;
+    font-size: 13px;
+  }
+}

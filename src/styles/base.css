@@ -1,0 +1,92 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+:root {
+  --bgColor: rgba(10, 13, 15, 1);
+  --textColor: rgba(248, 248, 248, 1);
+  --cardColor: rgb(7, 24, 46);
+
+  --primaryColor: rgb(138, 43, 226);
+  --secondaryColor: rgb(221, 160, 221);
+  --tertiaryColor: rgb(0, 183, 255);
+
+  --lightGrayColor: rgb(235, 235, 235);
+  --darkGrayColor: rgb(160, 160, 160);
+
+  --successColor: rgba(30, 180, 80, 1);
+  --errorColor: rgba(244, 67, 54, 1);
+  --warningColor: rgba(240, 156, 0, 1);
+
+  --blackColor: rgba(0, 0, 0, 1);
+  --whiteColor: rgba(255, 255, 255, 1);
+
+  --transparentColor: rgba(15, 18, 22, 0.7);
+
+  --border: 1px solid rgba(255, 255, 255, 0.2);
+  --transition: all 0.3s ease-in-out;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+::selection {
+  background-color: var(--textColor);
+  color: var(--bgColor);
+}
+
+::-moz-selection {
+  background-color: var(--textColor);
+  color: var(--bgColor);
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+body {
+  line-height: 1.5;
+  overflow-x: hidden;
+  color: var(--textColor);
+  font-family: var(--font);
+  background: var(--bgColor);
+  transition: var(--transition);
+}
+
+p {
+  font-weight: 400;
+  margin: 20px;
+  color: var(--darkGrayColor);
+}
+
+.body {
+  width: 100%;
+  min-height: 100vh;
+  background-image: linear-gradient(#232627, transparent 1px), linear-gradient(90deg, #232627, transparent 1px);
+  background-size: 15px 15px, 15px 15px;
+  background-position: center center, center center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* clears the floating navbar and leaves the home hero vertically centred */
+  min-height: calc(100vh - 150px);
+  margin: 90px 0 60px 0;
+}
+
+/* the standfirst paragraph at the top of the miniweb and projects pages */
+.page-intro {
+  max-width: 720px;
+  margin: 0 0 26px 0;
+  /* lines the text up with the narrower card column on small screens */
+  padding: 0 18px;
+  text-align: center;
+}

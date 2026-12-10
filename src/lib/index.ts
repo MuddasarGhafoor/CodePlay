@@ -40,6 +40,22 @@ export interface ProjectDetailSection {
   imageOnRight?: boolean;
 }
 
+/* a single headline number, shown in the results row */
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
+export interface ProjectDeliverable {
+  title: string;
+  description?: string;
+}
+
+export interface ProjectShot {
+  src: string;
+  caption?: string;
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -47,24 +63,55 @@ export interface Project {
   shortDescription: string;
   heroImage: string;
 
+  /* "YYYY-MM-DD" - the date the project was finished, used to sort the grid */
+  date: string;
+  category: string;
+
   techStack: string[];
 
+  /* the accordion at the foot of the page, one entry per screen */
   sections: ProjectDetailSection[];
 
-  longDescription?: string;
+  /* one line under the title, kept shorter than the card description */
+  tagline?: string;
+
+  /* an mp4 in public/, or a youtube or vimeo embed url */
+  demoVideo?: string;
+
+  problem?: ContentBlock[];
+  solution?: ContentBlock[];
+  overview?: ContentBlock[];
+
+  metrics?: ProjectMetric[];
+  deliverables?: ProjectDeliverable[];
+  gallery?: ProjectShot[];
 
   liveUrl?: string;
   githubUrl?: string;
 
-  year?: number;
   role?: string;
   status?: "completed" | "in-progress" | "archived";
-  featured?: boolean;
 }
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   demoProject,
   sampleWorkspace,
   demoControlPanel,
   showcaseProject
 ]
+
+/* newest first, so the grid never needs manual reordering */
+export const projects: Project[] = [...allProjects].sort(
+  (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+)
+
+export const categories: string[] = [
+  ...new Set(projects.map((project) => project.category))
+].sort()
+
+export const techStack: string[] = [
+  ...new Set(projects.flatMap((project) => project.techStack))
+].sort()
+
+export const projectYear = (project: Project) =>
+  new Date(project.date).getFullYear()

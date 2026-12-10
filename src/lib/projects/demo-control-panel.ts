@@ -21,16 +21,59 @@ export const demoControlPanel: Project = {
     "Service Eight",
   ],
 
-  year: 2025,
+  date: "2025-09-02",
+  category: "Dashboard",
   role: "Prototype Developer",
   status: "completed",
-  featured: true,
 
   liveUrl: "#",
   githubUrl: "#",
 
-  longDescription:
-    "This project contains entirely placeholder information used to demonstrate a larger project page. All descriptions, screenshots, lists, and links are dummy content intended for UI testing before real project details are added.",
+  tagline:
+    "A management interface built to show dense data screens without losing clarity.",
+
+  problem: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "Admin work meant editing records directly in the database, which was slow and easy to get wrong." }],
+    },
+  ],
+
+  solution: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "A guarded control panel that exposes the same operations with validation and an audit trail behind them." }],
+    },
+  ],
+
+  overview: [
+    {
+      type: "paragraph",
+      content: [{ type: "text", value: "Everything on this page is placeholder copy. It exists so the layout, spacing and section order can be judged before the real write up is added." }],
+    },
+  ],
+
+  metrics: [
+    { label: "Records managed", value: "18k" },
+    { label: "Query time", value: "120ms" },
+    { label: "Admin screens", value: "12" },
+    { label: "Errors cut", value: "70%" },
+  ],
+
+  deliverables: [
+    { title: "Data tables", description: "Sortable, filterable views over large record sets." },
+    { title: "Validation layer", description: "Rules that stop bad data before it is written." },
+    { title: "Audit logging", description: "Every write recorded against the user who made it." },
+    { title: "Access control", description: "Permissions scoped per screen and per action." },
+  ],
+
+  gallery: [
+    { src: "/thumbnail/59_SQL_Tuple_Formatter.png", caption: "SQL Tuple Formatter" },
+    { src: "/thumbnail/50_Money_Exchange.png", caption: "Money Exchange" },
+    { src: "/thumbnail/35_Decimal_To_Binary.png", caption: "Decimal To Binary" },
+    { src: "/thumbnail/28_Password_Generator.png", caption: "Password Generator" },
+    { src: "/thumbnail/32_Password_Indicator.png", caption: "Password Indicator" },
+  ],
 
   sections: [
     {
