@@ -7,8 +7,6 @@ interface DropdownProps {
   options: string[]
   value: string
   onChange: (value: string) => void
-  /* filters need a reset entry, a jump list does not */
-  showAllOption?: boolean
 }
 
 export default function Dropdown({
@@ -16,7 +14,6 @@ export default function Dropdown({
   options,
   value,
   onChange,
-  showAllOption = true,
 }: DropdownProps) {
   const [open, setOpen] = useState(false)
   const boxRef = useRef<HTMLDivElement>(null)
@@ -64,19 +61,17 @@ export default function Dropdown({
 
       {open && (
         <ul className="dropdown-list" role="listbox">
-          {showAllOption && (
-            <li>
-              <button
-                type="button"
-                className={`dropdown-option ${value === "all" ? "is-active" : ""}`}
-                onClick={() => select("all")}
-                role="option"
-                aria-selected={value === "all"}
-              >
-                {label}
-              </button>
-            </li>
-          )}
+          <li>
+            <button
+              type="button"
+              className={`dropdown-option ${value === "all" ? "is-active" : ""}`}
+              onClick={() => select("all")}
+              role="option"
+              aria-selected={value === "all"}
+            >
+              {label}
+            </button>
+          </li>
 
           {options.map((option) => (
             <li key={option}>

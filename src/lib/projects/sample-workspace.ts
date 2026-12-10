@@ -66,11 +66,11 @@ export const sampleWorkspace: Project = {
   ],
 
   gallery: [
-    { src: "/thumbnail/24_ToDo_List.png", caption: "ToDo List" },
-    { src: "/thumbnail/30_Accordion.png", caption: "Accordion" },
-    { src: "/thumbnail/44_Clock.png", caption: "Clock" },
-    { src: "/thumbnail/57_Word_Counter.png", caption: "Word Counter" },
-    { src: "/thumbnail/19_Product_Card.png", caption: "Product Card" },
+    { src: "/codeplay.png", caption: "Home screen" },
+    { src: "/codeplay.png", caption: "Dashboard" },
+    { src: "/codeplay.png", caption: "Detail view" },
+    { src: "/codeplay.png", caption: "Settings" },
+    { src: "/codeplay.png", caption: "Mobile view" },
   ],
 
   sections: [

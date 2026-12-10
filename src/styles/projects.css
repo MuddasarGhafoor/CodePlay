@@ -29,11 +29,6 @@
   margin: 0 0 28px 0;
 }
 
-/* the bar lines up with the two column card grid */
-.miniweb-page .filter-bar {
-  max-width: 1180px;
-}
-
 .search-box {
   flex: 1;
   min-width: 240px;

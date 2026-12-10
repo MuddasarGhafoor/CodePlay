@@ -10,14 +10,13 @@ import { themeScript } from "@/lib/theme";
 export const metadata: Metadata = {
   title: "CODEPLAY",
   description:
-    "CodePlay is a growing collection of everything Muddasar Ali Ghafoor builds: single-page MiniWebs, web and mobile apps, with machine learning and more on the way.",
+    "CodePlay is a growing collection of the major projects Muddasar Ali Ghafoor builds: full web and mobile apps, with machine learning and more on the way.",
   keywords: [
     "Muddasar Ali Ghafoor",
     "CodePlay",
     "Next.js Projects",
     "Web Development",
     "App Development",
-    "MiniWeb",
     "Portfolio Website",
   ],
 };

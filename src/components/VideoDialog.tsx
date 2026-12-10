@@ -76,7 +76,7 @@ export default function VideoDialog({ src, title }: VideoDialogProps) {
               <span className="video-title">{title}</span>
 
               <button
-                className="viewer-close"
+                className="video-close"
                 onClick={() => setClosing(true)}
                 aria-label="Close video"
               >

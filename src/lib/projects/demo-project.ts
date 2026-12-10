@@ -68,11 +68,11 @@ export const demoProject: Project = {
   ],
 
   gallery: [
-    { src: "/thumbnail/25_Calculator.png", caption: "Calculator" },
-    { src: "/thumbnail/33_Quiz_App.png", caption: "Quiz App" },
-    { src: "/thumbnail/36_Weather_App.png", caption: "Weather App" },
-    { src: "/thumbnail/42_Note_App.png", caption: "Note App" },
-    { src: "/thumbnail/49_Image_gallery.png", caption: "Image gallery" },
+    { src: "/codeplay.png", caption: "Home screen" },
+    { src: "/codeplay.png", caption: "Dashboard" },
+    { src: "/codeplay.png", caption: "Detail view" },
+    { src: "/codeplay.png", caption: "Settings" },
+    { src: "/codeplay.png", caption: "Mobile view" },
   ],
 
   sections: [

@@ -68,11 +68,11 @@ export const demoControlPanel: Project = {
   ],
 
   gallery: [
-    { src: "/thumbnail/59_SQL_Tuple_Formatter.png", caption: "SQL Tuple Formatter" },
-    { src: "/thumbnail/50_Money_Exchange.png", caption: "Money Exchange" },
-    { src: "/thumbnail/35_Decimal_To_Binary.png", caption: "Decimal To Binary" },
-    { src: "/thumbnail/28_Password_Generator.png", caption: "Password Generator" },
-    { src: "/thumbnail/32_Password_Indicator.png", caption: "Password Indicator" },
+    { src: "/codeplay.png", caption: "Home screen" },
+    { src: "/codeplay.png", caption: "Dashboard" },
+    { src: "/codeplay.png", caption: "Detail view" },
+    { src: "/codeplay.png", caption: "Settings" },
+    { src: "/codeplay.png", caption: "Mobile view" },
   ],
 
   sections: [

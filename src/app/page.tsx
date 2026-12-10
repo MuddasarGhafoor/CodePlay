@@ -2,7 +2,7 @@ import Link from "next/link";
 import TypingHero from '@/components/TypingHero';
 
 /* what the rotating line under the wordmark cycles through */
-const buildWords = ["web apps", "mobile apps", "mini webs", "ML models"];
+const buildWords = ["web apps", "mobile apps", "ML models"];
 
 export default function Home() {
   return (
@@ -18,19 +18,14 @@ export default function Home() {
         </p>
 
         <p className="hero-desc">
-          A growing collection of everything I build, from single-page MiniWebs
-          to full web and mobile apps, with machine learning and more on the way.
+          A growing collection of my major projects, from full web apps to mobile
+          apps, with machine learning and more on the way.
         </p>
 
         <div className="quick-link">
           <Link href="/projects">
             <button className="button">
               Projects
-            </button>
-          </Link>
-          <Link href="/miniweb">
-            <button className="button">
-              MiniWeb
             </button>
           </Link>
         </div>

@@ -66,11 +66,11 @@ export const showcaseProject: Project = {
   ],
 
   gallery: [
-    { src: "/thumbnail/13_Article_Preview_Card.png", caption: "Article Preview Card" },
-    { src: "/thumbnail/20_NFT_Card.png", caption: "NFT Card" },
-    { src: "/thumbnail/17_Teacher_Card.png", caption: "Teacher Card" },
-    { src: "/thumbnail/08_Menu_Cards.png", caption: "Menu Cards" },
-    { src: "/thumbnail/58_Card.png", caption: "Card" },
+    { src: "/codeplay.png", caption: "Home screen" },
+    { src: "/codeplay.png", caption: "Dashboard" },
+    { src: "/codeplay.png", caption: "Detail view" },
+    { src: "/codeplay.png", caption: "Settings" },
+    { src: "/codeplay.png", caption: "Mobile view" },
   ],
 
   sections: [

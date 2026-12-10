@@ -18,7 +18,6 @@ export default function Navbar() {
   const menuItems = [
     { name: "HOME", href: "/" },
     { name: "PROJECTS", href: "/projects" },
-    { name: "MINIWEB", href: "/miniweb" },
   ];
 
   /* close when tapping or clicking anywhere else, or on escape */

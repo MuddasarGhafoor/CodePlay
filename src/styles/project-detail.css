@@ -591,11 +591,11 @@
   padding: 20px;
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(6px);
-  animation: viewer-fade-in 0.35s ease forwards;
+  animation: dialog-fade-in 0.35s ease forwards;
 }
 
 .video-dialog.is-closing {
-  animation: viewer-fade-out 0.3s ease forwards;
+  animation: dialog-fade-out 0.3s ease forwards;
 }
 
 .video-window {
@@ -608,11 +608,43 @@
   background: var(--bgColor);
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
   overflow: hidden;
-  animation: viewer-expand 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: dialog-expand 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .video-dialog.is-closing .video-window {
-  animation: viewer-collapse 0.28s ease-in forwards;
+  animation: dialog-collapse 0.28s ease-in forwards;
+}
+
+@keyframes dialog-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialog-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes dialog-expand {
+  from {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dialog-collapse {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.15);
+  }
 }
 
 .video-bar {
@@ -632,6 +664,37 @@
   color: var(--darkGrayColor);
   font-size: 13px;
   letter-spacing: 1px;
+}
+
+.video-close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--darkGrayColor);
+  background: transparent;
+  border: var(--border);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.video-close svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.video-close:hover {
+  color: var(--textColor);
+  background: var(--primaryColor);
+  transform: rotate(90deg);
 }
 
 .video-stage {
