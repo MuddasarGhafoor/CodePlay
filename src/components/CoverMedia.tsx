@@ -10,6 +10,9 @@ interface CoverMediaProps {
   video?: string
 }
 
+/* the floating "Watch demo" button sends this; the cover scrolls into view and plays */
+export const PLAY_DEMO = "codeplay:play-demo"
+
 const isEmbed = (src: string) => /youtube\.com|youtu\.be|vimeo\.com/.test(src)
 const withAutoplay = (src: string) => `${src}${src.includes("?") ? "&" : "?"}autoplay=1`
 
@@ -17,15 +20,38 @@ const withAutoplay = (src: string) => `${src}${src.includes("?") ? "&" : "?"}aut
    and the video plays right here in its place */
 export default function CoverMedia({ image, title, video }: CoverMediaProps) {
   const [playing, setPlaying] = useState(false)
+  const coverRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<HTMLVideoElement & HTMLIFrameElement>(null)
 
-  /* the play button is gone once pressed, so the keyboard moves on to the player */
+  /* the play button is gone once pressed, so the keyboard moves on to the
+     player; without scrolling, so a glide down from the floating button isn't cut short */
   useEffect(() => {
-    if (playing) playerRef.current?.focus()
+    if (playing) playerRef.current?.focus({ preventScroll: true })
   }, [playing])
 
+  useEffect(() => {
+    if (!video) return
+
+    const play = () => {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      coverRef.current?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" })
+
+      /* already showing: carry on if it was paused */
+      const player = playerRef.current
+      if (player instanceof HTMLVideoElement) {
+        player.play().catch(() => {})
+        player.focus({ preventScroll: true })
+      } else if (!player) {
+        setPlaying(true)
+      }
+    }
+
+    window.addEventListener(PLAY_DEMO, play)
+    return () => window.removeEventListener(PLAY_DEMO, play)
+  }, [video])
+
   return (
-    <div className={`detail-cover ${video ? "has-video" : ""}`}>
+    <div ref={coverRef} className={`detail-cover ${video ? "has-video" : ""}`}>
       {playing && video ? (
         isEmbed(video) ? (
           <iframe

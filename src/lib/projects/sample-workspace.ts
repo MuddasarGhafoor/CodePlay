@@ -36,12 +36,29 @@ export const sampleWorkspace: Project = {
       type: "paragraph",
       content: [{ type: "text", value: "Work was tracked across scattered spreadsheets, so nobody could say what state a task was actually in." }],
     },
+    {
+      type: "list",
+      ordered: true,
+      items: [
+        [{ type: "bold", value: "Spreadsheets" }, { type: "text", value: " kept by each team, each in its own format." }],
+        [{ type: "bold", value: "Status meetings" }, { type: "text", value: " just to learn where work stood." }],
+        [{ type: "bold", value: "Lost context" }, { type: "text", value: " whenever a task changed hands." }],
+      ],
+    },
   ],
 
   solution: [
     {
       type: "paragraph",
       content: [{ type: "text", value: "One shared workspace where every task has an owner, a state and a history that anyone can read." }],
+    },
+    {
+      type: "list",
+      items: [
+        [{ type: "bold", value: "One board" }, { type: "text", value: " shared by every team, with the same states for all." }],
+        [{ type: "bold", value: "Owners and due dates" }, { type: "text", value: " on every task, visible at a glance." }],
+        [{ type: "bold", value: "A full history" }, { type: "text", value: " so a handover takes minutes, not a meeting." }],
+      ],
     },
   ],
 

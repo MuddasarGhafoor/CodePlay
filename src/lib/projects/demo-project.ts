@@ -37,6 +37,19 @@ export const demoProject: Project = {
       type: "paragraph",
       content: [{ type: "text", value: "The client had no single place to view their work, and every request arrived through a different channel with no record of what was agreed." }],
     },
+    {
+      type: "list",
+      items: [
+        [{ type: "bold", value: "Scattered requests" }, { type: "text", value: " arrived by email, chat and phone, with no single inbox." }],
+        [{ type: "bold", value: "No shared history" }, { type: "text", value: " of what had been agreed, changed or dropped." }],
+        [{ type: "bold", value: "Slow handovers" }, { type: "text", value: " every time someone new joined the project." }],
+      ],
+    },
+    {
+      type: "callout",
+      variant: "warning",
+      content: [{ type: "text", value: "Roughly a third of each week went on chasing updates instead of doing the work." }],
+    },
   ],
 
   solution: [
@@ -44,12 +57,36 @@ export const demoProject: Project = {
       type: "paragraph",
       content: [{ type: "text", value: "A single interface that collects the work in one place, with a clear record of every request and its current state." }],
     },
+    {
+      type: "list",
+      ordered: true,
+      items: [
+        [{ type: "bold", value: "Collect" }, { type: "text", value: " every request in one place, whichever channel it came from." }],
+        [{ type: "bold", value: "Track" }, { type: "text", value: " each one through clear states, from new to done." }],
+        [{ type: "bold", value: "Record" }, { type: "text", value: " every change, so the history answers its own questions." }],
+      ],
+    },
+    {
+      type: "callout",
+      variant: "success",
+      content: [{ type: "text", value: "Requests now have one place to live and one click to update." }],
+    },
   ],
 
   overview: [
     {
       type: "paragraph",
       content: [{ type: "text", value: "Everything on this page is placeholder copy. It exists so the layout, spacing and section order can be judged before the real write up is added." }],
+    },
+    {
+      type: "paragraph",
+      content: [
+        { type: "text", value: "The finished build brings " },
+        { type: "bold", value: "requests, progress and history" },
+        { type: "text", value: " into one interface, with a " },
+        { type: "highlight", value: "component library" },
+        { type: "text", value: " the team can keep extending after hand over." },
+      ],
     },
   ],
 

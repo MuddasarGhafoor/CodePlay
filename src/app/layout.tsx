@@ -5,6 +5,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import SocialLinks from "@/components/SocialLinks";
 import ScrollProgress from "@/components/ScrollProgress";
 import ScrollToTop from "@/components/ScrollToTop";
+import NewPageAtTop from "@/components/NewPageAtTop";
 import { themeScript } from "@/lib/theme";
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ export default function RootLayout({
         <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
       </head>
       <body className="body">
+        <NewPageAtTop />
         <ScrollProgress />
         <ThemeToggle />
         <Navbar />

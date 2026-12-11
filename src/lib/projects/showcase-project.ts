@@ -35,12 +35,34 @@ export const showcaseProject: Project = {
       type: "paragraph",
       content: [{ type: "text", value: "The existing page explained the product in dense paragraphs, and visitors left before reaching the sign up." }],
     },
+    {
+      type: "list",
+      items: [
+        [{ type: "bold", value: "Dense paragraphs" }, { type: "text", value: " above the fold buried the main message." }],
+        [{ type: "bold", value: "Three competing buttons" }, { type: "text", value: " split visitors' attention." }],
+        [{ type: "bold", value: "A slow first load" }, { type: "text", value: " on phones, where most visits came from." }],
+      ],
+    },
   ],
 
   solution: [
     {
       type: "paragraph",
       content: [{ type: "text", value: "A rebuilt page that leads with the outcome, proves it with detail, and keeps one clear action in view." }],
+    },
+    {
+      type: "list",
+      ordered: true,
+      items: [
+        [{ type: "bold", value: "Lead" }, { type: "text", value: " with the outcome in one short headline." }],
+        [{ type: "bold", value: "Prove it" }, { type: "text", value: " with screenshots and real numbers." }],
+        [{ type: "bold", value: "Keep one action" }, { type: "text", value: " in view from the first screen to the last." }],
+      ],
+    },
+    {
+      type: "callout",
+      variant: "info",
+      content: [{ type: "text", value: "The page weight dropped by more than half after images were resized and lazy loaded." }],
     },
   ],
 

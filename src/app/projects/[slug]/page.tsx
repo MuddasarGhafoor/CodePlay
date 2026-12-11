@@ -5,9 +5,11 @@ import Link from "next/link"
 import RichText from "@/components/RichText"
 import TechIcon, { brandStyle } from "@/components/TechIcon"
 import CoverMedia from "@/components/CoverMedia"
+import ProjectActions from "@/components/ProjectActions"
 import ScreenshotGrid from "@/components/ScreenshotGrid"
 import Walkthrough from "@/components/Walkthrough"
 import { projects, projectYear, type Project } from "@/lib"
+import type { CSSProperties } from "react"
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>
@@ -17,6 +19,12 @@ const STATUS: Record<NonNullable<Project["status"]>, string> = {
   completed: "Completed",
   "in-progress": "In progress",
   archived: "Archived",
+}
+
+/* up to four feature cards to a row, picking three where that leaves no card on its own */
+const featureColumns = (count: number) => {
+  if (count <= 4) return Math.max(count, 1)
+  return count % 4 === 0 || count % 4 === 3 ? 4 : 3
 }
 
 export function generateStaticParams() {
@@ -46,15 +54,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const gallery = project.gallery ?? []
   const metrics = project.metrics ?? []
 
-  /* the sections this project has, for the "On this page" links */
-  const contents = [
-    { id: "challenge", label: "Challenge", show: Boolean(project.problem || project.solution) },
-    { id: "features", label: "Key features", show: features.length > 0 },
-    { id: "stack", label: "Tech stack", show: project.techStack.length > 0 },
-    { id: "screenshots", label: "Screenshots", show: gallery.length > 0 },
-    { id: "how-it-works", label: "How it works", show: project.sections.length > 0 },
-  ].filter((section) => section.show)
-
   /* the projects either side in the grid's order (newest first), wrapping round at the ends */
   const at = projects.indexOf(project)
   const newer = projects[(at - 1 + projects.length) % projects.length]
@@ -71,52 +70,51 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         All projects
       </Link>
 
-      {/* ________ Title, intro, numbers and links ________ */}
+      {/* the demo, live site and source links, floating at the top right */}
+      <ProjectActions video={Boolean(project.demoVideo)} liveUrl={project.liveUrl} githubUrl={project.githubUrl} />
+
+      {/* ________ Title, description and tech stack ________ */}
       <header className="page-header detail-header">
         <span className="page-eyebrow">Case study</span>
         <h1 className="page-title">{project.title}</h1>
-        <p className="page-intro detail-lead">{project.tagline || project.shortDescription}</p>
 
-        {project.overview && (
-          <div className="detail-overview">
+        {/* the full description; the short one is for the project cards */}
+        {project.overview ? (
+          <div className="page-intro detail-overview">
             <RichText blocks={project.overview} idPrefix="overview" />
           </div>
+        ) : (
+          <p className="page-intro">{project.tagline || project.shortDescription}</p>
         )}
 
-        {metrics.length > 0 && (
-          <ul className="stat-strip" aria-label="Key numbers">
-            {metrics.map((metric) => (
-              <li key={metric.label}>
-                <strong>{metric.value}</strong> {metric.label}
+        {/* round logos, like the cards; each widens on hover to show its name */}
+        {project.techStack.length > 0 && (
+          <ul className="stack-list" aria-label="Tech stack">
+            {project.techStack.map((tech) => (
+              <li key={tech} className="stack-chip" {...brandStyle(tech)}>
+                <TechIcon name={tech} />
+                <span className="stack-name">{tech}</span>
               </li>
             ))}
           </ul>
         )}
-
-        {(project.liveUrl || project.githubUrl) && (
-          <div className="detail-actions">
-            {project.liveUrl && (
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="detail-btn is-primary">
-                Live demo
-                <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            )}
-            {project.githubUrl && (
-              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="detail-btn">
-                <i className="fa-brands fa-github" aria-hidden="true"></i>
-                Source code
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            )}
-          </div>
-        )}
       </header>
 
-      {/* ________ Cover and facts ________ */}
+      {/* ________ Numbers, cover and facts ________ */}
+      {metrics.length > 0 && (
+        <ul className="detail-bar detail-metrics" aria-label="Key numbers">
+          {metrics.map((metric) => (
+            <li key={metric.label}>
+              <strong className="metric-value">{metric.value}</strong>
+              <span className="metric-label">{metric.label}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
       <CoverMedia image={project.heroImage} title={project.title} video={project.demoVideo} />
 
-      <dl className="detail-facts">
+      <dl className="detail-bar detail-facts">
         {project.role && (
           <div>
             <dt>Role</dt>
@@ -141,19 +139,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         )}
       </dl>
-
-      {contents.length > 1 && (
-        <nav className="detail-toc" aria-label="On this page">
-          <span className="detail-toc-label">On this page</span>
-          <ul>
-            {contents.map((section) => (
-              <li key={section.id}>
-                <a href={`#${section.id}`}>{section.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
 
       {/* ________ The challenge and my approach ________ */}
       {(project.problem || project.solution) && (
@@ -183,7 +168,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       {features.length > 0 && (
         <section id="features" className="detail-section">
           <h2 className="detail-heading">Key features</h2>
-          <ul className="feature-grid">
+          <ul className="feature-grid" style={{ "--cols": featureColumns(features.length) } as CSSProperties}>
             {features.map((feature) => (
               <li key={feature.title} className="feature-card">
                 <span className="feature-icon" aria-hidden="true">
@@ -191,22 +176,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 </span>
                 <h3 className="feature-title">{feature.title}</h3>
                 {feature.description && <p className="feature-desc">{feature.description}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* ________ Tech stack ________ */}
-      {project.techStack.length > 0 && (
-        <section id="stack" className="detail-section">
-          <h2 className="detail-heading">Tech stack</h2>
-          {/* round logos, like the cards; each widens on hover to show its name */}
-          <ul className="stack-list">
-            {project.techStack.map((tech) => (
-              <li key={tech} className="stack-chip" {...brandStyle(tech)}>
-                <TechIcon name={tech} />
-                <span className="stack-name">{tech}</span>
               </li>
             ))}
           </ul>
@@ -253,9 +222,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         </nav>
       )}
 
-      <Link href="/projects" className="detail-all">
-        View all projects
-      </Link>
+      {/* the way back to the full list, between two fading rules */}
+      <div className="detail-end">
+        <Link href="/projects" className="detail-all">
+          <i className="fa-solid fa-grip detail-all-grid" aria-hidden="true"></i>
+          View all projects
+          <i className="fa-solid fa-arrow-right detail-all-arrow" aria-hidden="true"></i>
+        </Link>
+      </div>
     </article>
   )
 }

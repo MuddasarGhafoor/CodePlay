@@ -1,6 +1,6 @@
 /* ________ Project page ________
    everything this page draws is styled here, apart from the shared header
-   (.page-header, .stat-strip) in base.css */
+   (.page-header, .page-title, .page-intro) in base.css */
 .detail-page {
   display: flex;
   flex-direction: column;
@@ -9,13 +9,6 @@
   /* 1128px inside, the same as the Projects page */
   max-width: 1168px;
   padding: 0 20px;
-}
-
-/* the "On this page" links glide to their section */
-@media (prefers-reduced-motion: no-preference) {
-  html:has(.detail-page) {
-    scroll-behavior: smooth;
-  }
 }
 
 .detail-section {
@@ -78,77 +71,165 @@
   margin-bottom: 36px;
 }
 
-.detail-lead {
-  color: var(--lightGrayColor);
+/* the full description, in the intro's size and colour */
+.detail-overview {
+  max-width: 680px;
+  color: var(--darkGrayColor);
 }
 
-.detail-overview {
-  max-width: 640px;
+.detail-overview .rich-paragraph,
+.detail-overview .rich-list li {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .detail-overview .rich-paragraph {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
 
 .detail-overview > :last-child {
   margin-bottom: 0;
 }
 
-.detail-actions {
-  display: flex;
-  flex-wrap: wrap;
+.detail-header .stack-list {
   justify-content: center;
-  gap: 10px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
-.detail-btn {
-  display: inline-flex;
+/* ________ Floating links ________
+   the demo, live site and source buttons at the top right. each is placed
+   from the corner: --x along the row (set in ProjectActions.tsx from the
+   names to its right), or --i rows down once folded. --d staggers them */
+.project-actions {
+  --size: 50px;
+  --gap: 8px;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-actions.is-ready {
+  opacity: 1;
+}
+
+.action-btn {
+  --d: 0s;
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
   align-items: center;
-  gap: 9px;
-  height: 42px;
-  padding: 0 20px;
-  border-radius: 999px;
+  height: var(--size);
+  padding: 0;
+  border-radius: var(--size);
   border: var(--border);
-  background: var(--panelColor);
-  color: var(--textColor);
-  font-size: 14px;
-  font-weight: 600;
+  backdrop-filter: blur(12px);
+  background: var(--transparentColor);
+  color: var(--darkGrayColor);
+  font-family: var(--font);
   text-decoration: none;
-  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
+  cursor: pointer;
+  translate: calc(var(--x, 0px) * -1) 0;
+  transition:
+    translate 0.45s var(--ease) var(--d),
+    color 0.3s ease,
+    border-color 0.3s ease;
 }
 
-.detail-btn i {
+/* the name, between the left edge and the icon; it folds into the icon */
+.action-label {
+  display: block;
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    width 0.45s var(--ease) var(--d),
+    opacity 0.3s ease var(--d);
+}
+
+.action-text {
+  display: block;
+  width: max-content;
+  padding: 0 2px 0 20px;
+  color: var(--textColor);
   font-size: 13px;
+  font-weight: 600;
+  transition: color 0.3s ease;
 }
 
-.detail-btn:hover,
-.detail-btn:focus-visible {
-  border-color: var(--primaryColor);
+/* the 50px circle's middle, so the icon never moves as the name folds */
+.action-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--size) - 2px);
+  height: calc(var(--size) - 2px);
+  font-size: 16px;
+}
+
+/* the triangle's weight sits left of its box; this centres it by eye */
+.action-btn.is-video .action-icon i {
+  translate: 1px 0;
+}
+
+.project-actions.is-labelled:not(.is-compact) .action-label {
+  width: var(--label-w);
+  opacity: 1;
+}
+
+/* folded: one column under the corner button */
+.project-actions.is-compact .action-btn {
+  translate: 0 calc(var(--i) * (var(--size) + var(--gap)));
+}
+
+/* a row of icons is in the opened menu's way on small screens, so it folds
+   while the menu is open */
+body:has(.navbar.is-open) .project-actions:not(.is-labelled) .action-btn {
+  --d: calc(var(--i) * 0.08s);
+  translate: 0 calc(var(--i) * (var(--size) + var(--gap)));
+}
+
+/* folding starts at the corner and works left; unfolding runs back the other way */
+.project-actions.is-moving.is-compact .action-btn {
+  --d: calc(var(--i) * 0.11s);
+}
+
+.project-actions.is-moving:not(.is-compact) .action-btn {
+  --d: calc((var(--n) - 1 - var(--i)) * 0.11s);
+}
+
+.action-btn:hover,
+.action-btn:focus-visible {
   color: var(--whiteColor);
+  border-color: var(--primaryColor);
   outline: none;
 }
 
-.detail-btn:focus-visible {
-  box-shadow: var(--accentRing);
+.action-btn:hover .action-text,
+.action-btn:focus-visible .action-text {
+  color: var(--whiteColor);
 }
 
-/* the one filled button; white text on purple in either theme */
-.detail-btn.is-primary {
-  border-color: var(--primaryColor);
-  background: var(--primaryColor);
-  color: #fff;
+/* once folded, a button shows its name again while pointed at or focused,
+   growing to the left so the icon stays under the pointer */
+.project-actions.is-compact:not(.is-moving) .action-btn:focus-visible .action-label {
+  width: var(--label-w);
+  opacity: 1;
 }
 
-.detail-btn.is-primary i {
-  font-size: 12px;
-}
-
-.detail-btn.is-primary:hover,
-.detail-btn.is-primary:focus-visible {
-  border-color: rgb(118, 28, 201);
-  background: rgb(118, 28, 201);
-  color: #fff;
+@media (hover: hover) {
+  .project-actions.is-compact:not(.is-moving) .action-btn:hover .action-label {
+    width: var(--label-w);
+    opacity: 1;
+  }
 }
 
 /* ________ Cover ________ */
@@ -230,25 +311,57 @@
   outline-offset: -3px;
 }
 
-/* ________ Facts ________ */
-.detail-facts {
+/* ________ Numbers and facts ________
+   two full-width bars, split into equal cells by thin rules */
+.detail-bar {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
   width: 100%;
-  margin-top: 16px;
   overflow: hidden;
+  list-style: none;
   border-radius: 14px;
   border: var(--border);
   background: var(--panelColor);
 }
 
-.detail-facts > div {
-  padding: 16px 22px;
+.detail-bar > * + * {
+  border-left: var(--border);
 }
 
-.detail-facts > div + div {
-  border-left: var(--border);
+.detail-metrics {
+  margin-bottom: 20px;
+}
+
+.detail-metrics li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 16px;
+  text-align: center;
+}
+
+.metric-value {
+  color: var(--whiteColor);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.metric-label {
+  color: var(--darkGrayColor);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.detail-facts {
+  margin-top: 16px;
+}
+
+.detail-facts > div {
+  padding: 18px 22px;
 }
 
 .detail-facts dt {
@@ -262,11 +375,12 @@
 .detail-facts dd {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 4px;
+  gap: 9px;
+  margin-top: 6px;
   color: var(--whiteColor);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .status-dot {
@@ -285,49 +399,6 @@
 .status-dot.is-in-progress {
   background: var(--warningColor);
   box-shadow: 0 0 0 3px rgba(240, 156, 0, 0.2);
-}
-
-/* ________ On this page ________ */
-.detail-toc {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  width: 100%;
-  margin-top: 22px;
-}
-
-.detail-toc-label {
-  color: var(--darkGrayColor);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.detail-toc ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-}
-
-.detail-toc a {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: var(--border);
-  color: var(--textColor);
-  font-size: 13px;
-  text-decoration: none;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.detail-toc a:hover,
-.detail-toc a:focus-visible {
-  border-color: var(--primaryColor);
-  color: var(--accentText);
-  outline: none;
 }
 
 /* ________ Tinted panels ________
@@ -390,25 +461,44 @@
   font-size: 15px;
 }
 
+.challenge-panel .rich-list {
+  gap: 8px;
+}
+
+.challenge-panel .rich-list li {
+  padding-left: 4px;
+}
+
+.challenge-panel .rich-list li::marker {
+  color: var(--tintText);
+  font-weight: 700;
+}
+
+/* callouts keep their own edge colour, on a wash of the panel's */
+.challenge-panel .rich-callout {
+  background: color-mix(in srgb, var(--tint) 8%, transparent);
+}
+
 .challenge-panel > :last-child {
   margin-bottom: 0;
 }
 
 /* ________ Key features ________ */
+/* --cols comes from the page: up to four to a row */
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
   gap: 18px;
   list-style: none;
 }
 
 .feature-card {
   --tint: rgb(138, 43, 226);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 16px;
-  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
   border-radius: 16px;
+  cursor: pointer;
   transition: border-color 0.25s ease, translate 0.25s ease;
 }
 
@@ -434,7 +524,6 @@
 }
 
 .feature-icon {
-  grid-row: span 2;
   display: grid;
   place-items: center;
   width: 46px;
@@ -442,22 +531,15 @@
   border-radius: 13px;
   background: color-mix(in srgb, var(--tint) 16%, transparent);
   color: var(--tintText);
+  margin-bottom: 18px;
   font-size: 18px;
 }
 
 .feature-title {
-  align-self: end;
-  margin: 2px 0 4px;
+  margin: 0 0 6px;
   color: var(--whiteColor);
   font-size: 16px;
   font-weight: 700;
-}
-
-/* with no description the title sits level with the icon */
-.feature-title:last-child {
-  grid-row: span 2;
-  align-self: center;
-  margin: 0;
 }
 
 .feature-desc {
@@ -485,6 +567,7 @@
   border: var(--border);
   background: var(--surfaceColor);
   color: var(--darkGrayColor);
+  cursor: pointer;
   transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, padding 0.35s ease;
 }
 
@@ -649,8 +732,14 @@
 .walkthrough {
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: 52px;
   list-style: none;
+}
+
+/* a thin rule halfway between rows */
+.walk-row + .walk-row {
+  padding-top: 52px;
+  border-top: var(--border);
 }
 
 /* image and text side by side, the image swapping sides every row */
@@ -831,18 +920,78 @@
   translate: 3px 0;
 }
 
+/* ________ View all projects ________ */
+/* a quiet pill between two rules that fade out towards the edges */
+.detail-end {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  margin-top: 56px;
+}
+
+.detail-end::before,
+.detail-end::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--lineColor));
+}
+
+.detail-end::after {
+  background: linear-gradient(to left, transparent, var(--lineColor));
+}
+
 .detail-all {
-  margin-top: 28px;
-  color: var(--tertiaryColor);
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: var(--border);
+  background: var(--panelColor);
+  color: var(--textColor);
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.detail-all i {
+  font-size: 13px;
+  transition: color 0.25s ease, translate 0.25s ease;
+}
+
+.detail-all-grid {
+  color: var(--darkGrayColor);
+}
+
+.detail-all-arrow {
+  color: var(--darkGrayColor);
 }
 
 .detail-all:hover,
 .detail-all:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  border-color: var(--primaryColor);
+  color: var(--whiteColor);
+  box-shadow: 0 10px 30px -18px rgba(138, 43, 226, 0.6);
+  outline: none;
+}
+
+.detail-all:focus-visible {
+  box-shadow: var(--accentRing);
+}
+
+.detail-all:hover i,
+.detail-all:focus-visible i {
+  color: var(--accentText);
+}
+
+.detail-all:hover .detail-all-arrow,
+.detail-all:focus-visible .detail-all-arrow {
+  translate: 3px 0;
 }
 
 /* ________ Hover effects ________
@@ -1009,9 +1158,12 @@
   font-weight: 600;
 }
 
+/* each line of a wrapped highlight gets its own rounded ends */
 .rich-highlight {
   padding: 1px 6px;
   border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   background: rgba(138, 43, 226, 0.18);
   color: var(--secondaryColor);
 }
@@ -1097,6 +1249,9 @@
 
 /* ________ Calmer motion ________ */
 @media (prefers-reduced-motion: reduce) {
+  .action-btn,
+  .action-label,
+  .detail-all i,
   .stack-chip,
   .stack-name,
   .shot-image,
@@ -1120,6 +1275,10 @@
 
 /* ________ Smaller screens ________ */
 @media screen and (max-width: 900px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .shot-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1142,7 +1301,6 @@
 }
 
 @media screen and (max-width: 700px) {
-  .feature-grid,
   .detail-pager {
     grid-template-columns: 1fr;
   }
@@ -1151,22 +1309,30 @@
     grid-column: auto;
   }
 
-  /* two facts to a row */
-  .detail-facts {
+  /* two cells to a row in both bars; an odd one out takes the full width */
+  .detail-bar {
     grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .detail-facts > div + div {
+  .detail-bar > * + * {
     border-left: 0;
   }
 
-  .detail-facts > div:nth-child(even) {
+  .detail-bar > :nth-child(even) {
     border-left: var(--border);
   }
 
-  .detail-facts > div:nth-child(n + 3) {
+  .detail-bar > :nth-child(n + 3) {
     border-top: var(--border);
+  }
+
+  .detail-bar > :last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
+  .metric-value {
+    font-size: 28px;
   }
 }
 
@@ -1175,28 +1341,33 @@
     padding: 0 16px;
   }
 
-  /* four numbers don't fit one line on a phone, so two rows of two */
-  .detail-header .stat-strip {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 0;
-    border-radius: 14px;
+  .project-actions {
+    top: 10px;
+    right: 10px;
   }
 
-  .detail-header .stat-strip li {
-    padding: 8px 12px;
+  .feature-grid {
+    grid-template-columns: 1fr;
   }
 
-  .detail-header .stat-strip li + li {
-    border-left: 0;
+  .detail-metrics li {
+    padding: 18px 10px;
   }
 
-  .detail-header .stat-strip li:nth-child(even) {
-    border-left: var(--border);
+  .metric-value {
+    font-size: 25px;
   }
 
-  .detail-header .stat-strip li:nth-child(n + 3) {
-    border-top: var(--border);
+  .metric-label {
+    font-size: 12px;
+  }
+
+  .detail-facts dd {
+    font-size: 16px;
+  }
+
+  .detail-end {
+    gap: 14px;
   }
 
   .detail-section {
@@ -1219,6 +1390,14 @@
 
   .detail-facts > div {
     padding: 14px 16px;
+  }
+
+  .walkthrough {
+    gap: 40px;
+  }
+
+  .walk-row + .walk-row {
+    padding-top: 40px;
   }
 
   .challenge-panel,

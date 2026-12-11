@@ -37,12 +37,29 @@ export const demoControlPanel: Project = {
       type: "paragraph",
       content: [{ type: "text", value: "Admin work meant editing records directly in the database, which was slow and easy to get wrong." }],
     },
+    {
+      type: "list",
+      items: [
+        [{ type: "bold", value: "Direct database edits" }, { type: "text", value: " with no checks on what was written." }],
+        [{ type: "bold", value: "No audit trail" }, { type: "text", value: ", so mistakes could not be traced back." }],
+        [{ type: "bold", value: "Everyone had full access" }, { type: "text", value: ", whatever their role." }],
+      ],
+    },
   ],
 
   solution: [
     {
       type: "paragraph",
       content: [{ type: "text", value: "A guarded control panel that exposes the same operations with validation and an audit trail behind them." }],
+    },
+    {
+      type: "list",
+      items: [
+        [{ type: "bold", value: "Guarded forms" }, { type: "text", value: " that validate every field before saving." }],
+        [{ type: "bold", value: "An audit log" }, { type: "text", value: " that records who changed what, and when." }],
+        [{ type: "bold", value: "Role-based access" }, { type: "text", value: " scoped to each screen and action." }],
+        [{ type: "bold", value: "Bulk actions" }, { type: "text", value: " for the jobs that used to need a script." }],
+      ],
     },
   ],
 
