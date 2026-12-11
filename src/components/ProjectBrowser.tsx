@@ -112,7 +112,7 @@ export default function ProjectBrowser({ initial = "", syncUrl = false }: { init
   const techOptions: DropdownOption[] = [ALL, ...techStack].map((value) => ({
     value,
     label: value === ALL ? "All tech" : value,
-    icon: value === ALL ? undefined : <TechIcon name={value} />,
+    icon: value === ALL ? <i className="fa-solid fa-layer-group"></i> : <TechIcon name={value} />,
     count: searched.filter((project) => usesTech(project, value) && inCategory(project, category)).length,
   }))
 
@@ -187,7 +187,6 @@ export default function ProjectBrowser({ initial = "", syncUrl = false }: { init
           options={techOptions}
           value={tech}
           onChange={(value) => update({ tech: value })}
-          align="end"
           className="tech-dropdown"
         />
 
@@ -197,7 +196,6 @@ export default function ProjectBrowser({ initial = "", syncUrl = false }: { init
           options={sorts}
           value={sort}
           onChange={(value) => update({ sort: value })}
-          align="end"
           className="sort-dropdown"
         />
       </div>

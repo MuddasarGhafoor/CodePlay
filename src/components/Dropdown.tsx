@@ -19,8 +19,6 @@ interface DropdownProps {
   onChange: (value: string) => void
   /* greyed text before the value, e.g. "Sort:" */
   prefix?: string
-  /* "end" lines the list up with the right edge of the button */
-  align?: "start" | "end"
   className?: string
 }
 
@@ -30,7 +28,6 @@ export default function Dropdown({
   value,
   onChange,
   prefix,
-  align = "start",
   className = "",
 }: DropdownProps) {
   const [open, setOpen] = useState(false)
@@ -44,6 +41,8 @@ export default function Dropdown({
   const selected = options[selectedIndex]
   /* when some options have icons, every option keeps an icon's space, so the labels line up */
   const hasIcons = options.some((option) => option.icon)
+  /* the first option ("All …") reads as a placeholder, in grey */
+  const placeholder = selectedIndex === 0 && !prefix ? "dropdown-placeholder" : ""
 
   /* close when clicking anywhere else */
   useEffect(() => {
@@ -119,7 +118,7 @@ export default function Dropdown({
 
   return (
     <div
-      className={`dropdown ${open ? "is-open" : ""} ${align === "end" ? "align-end" : ""} ${className}`}
+      className={`dropdown ${open ? "is-open" : ""} ${className}`}
       ref={boxRef}
     >
       <button
@@ -135,10 +134,10 @@ export default function Dropdown({
       >
         <span className="dropdown-value">
           {prefix && <span className="dropdown-prefix">{prefix}</span>}
-          {selected?.icon && <span className="dropdown-icon" aria-hidden="true">{selected.icon}</span>}
-          <span className={selectedIndex === 0 && !prefix ? "dropdown-placeholder" : ""}>
-            {selected?.label}
-          </span>
+          {selected?.icon && (
+            <span className={`dropdown-icon ${placeholder}`} aria-hidden="true">{selected.icon}</span>
+          )}
+          <span className={placeholder}>{selected?.label}</span>
         </span>
         <i className="fa-solid fa-chevron-down" aria-hidden="true"></i>
       </button>
