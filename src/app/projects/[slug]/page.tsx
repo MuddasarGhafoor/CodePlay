@@ -65,9 +65,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <article className="detail-page">
-      <Link href="/projects" className="detail-back">
-        <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        All projects
+      {/* the way back, under the theme button; its name slides out on hover */}
+      <Link href="/projects" className="back-btn">
+        <span className="back-icon" aria-hidden="true">
+          <i className="fa-solid fa-arrow-left"></i>
+        </span>
+        <span className="back-label">
+          <span className="back-text">All projects</span>
+        </span>
       </Link>
 
       {/* the demo, live site and source links, floating at the top right */}
@@ -193,7 +198,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       {/* ________ How it works ________ */}
       {project.sections.length > 0 && (
         <section id="how-it-works" className="detail-section">
-          <h2 className="detail-heading">How it works</h2>
           <Walkthrough sections={project.sections} title={project.title} />
         </section>
       )}
@@ -223,7 +227,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       )}
 
       {/* the way back to the full list, between two fading rules */}
-      <div className="detail-end">
+      <div className="detail-rule detail-end">
         <Link href="/projects" className="detail-all">
           <i className="fa-solid fa-grip detail-all-grid" aria-hidden="true"></i>
           View all projects

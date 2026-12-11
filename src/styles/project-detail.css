@@ -39,31 +39,69 @@
   background: var(--primaryColor);
 }
 
-.detail-back {
-  align-self: flex-start;
-  display: inline-flex;
+/* ________ Back button ________ */
+/* the theme button's 50px circle, just under it; on hover or focus the name
+   slides out to the right, the column opening from 0fr to its full width */
+.back-btn {
+  position: fixed;
+  top: 70px;
+  left: 12px;
+  z-index: 1000;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 26px;
+  height: 50px;
+  border-radius: 50px;
+  border: var(--border);
+  backdrop-filter: blur(12px);
+  background: var(--transparentColor);
   color: var(--darkGrayColor);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.back-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-size: 16px;
+}
+
+.back-label {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition: grid-template-columns 0.35s ease-in-out, opacity 0.25s ease;
+}
+
+.back-text {
+  min-width: 0;
+  overflow: hidden;
+  padding-right: 0;
+  color: var(--textColor);
   font-size: 13px;
   font-weight: 600;
-  text-decoration: none;
-  transition: color 0.2s ease;
+  transition: padding 0.35s ease-in-out;
 }
 
-.detail-back i {
-  font-size: 12px;
-  transition: translate 0.2s ease;
-}
-
-.detail-back:hover,
-.detail-back:focus-visible {
+.back-btn:hover,
+.back-btn:focus-visible {
   color: var(--whiteColor);
+  border-color: var(--primaryColor);
+  outline: none;
 }
 
-.detail-back:hover i {
-  translate: -3px 0;
+.back-btn:hover .back-label,
+.back-btn:focus-visible .back-label {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+.back-btn:hover .back-text,
+.back-btn:focus-visible .back-text {
+  padding-right: 20px;
 }
 
 /* ________ Header ________ */
@@ -729,6 +767,77 @@ body:has(.navbar.is-open) .project-actions:not(.is-labelled) .action-btn {
 }
 
 /* ________ How it works ________ */
+/* the title sits between two rules and shows or hides the rows; no box of its own */
+.walk-heading {
+  margin: 0;
+}
+
+.walk-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--whiteColor);
+  font-family: var(--font);
+  font-size: 22px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.walk-chevron {
+  color: var(--darkGrayColor);
+  font-size: 14px;
+  transition: rotate 0.35s ease, color 0.25s ease;
+}
+
+.walk-toggle[aria-expanded="true"] .walk-chevron {
+  rotate: 180deg;
+}
+
+.walk-toggle:hover .walk-chevron,
+.walk-toggle:focus-visible .walk-chevron {
+  color: var(--accentText);
+}
+
+.walk-toggle:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--primaryColor);
+  outline-offset: 4px;
+}
+
+/* the rows open from no height to their own, 0fr to 1fr */
+.walk-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s ease-in-out;
+}
+
+.walk-panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+/* clipped a few px outside, so focus rings at the edges still show */
+.walk-panel-inner {
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+
+.walk-panel.is-open .walk-panel-inner {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.walk-panel .walkthrough {
+  padding-top: 48px;
+}
+
 .walkthrough {
   display: flex;
   flex-direction: column;
@@ -805,14 +914,13 @@ body:has(.navbar.is-open) .project-actions:not(.is-labelled) .action-btn {
 }
 
 /* ________ Previous and next ________ */
+/* the How it works rule above already divides it from the page */
 .detail-pager {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   width: 100%;
-  margin-top: 80px;
-  padding-top: 36px;
-  border-top: var(--border);
+  margin-top: 64px;
 }
 
 .pager-card {
@@ -920,26 +1028,31 @@ body:has(.navbar.is-open) .project-actions:not(.is-labelled) .action-btn {
   translate: 3px 0;
 }
 
-/* ________ View all projects ________ */
-/* a quiet pill between two rules that fade out towards the edges */
-.detail-end {
+/* ________ Rules with a centred title ________
+   used by How it works and View all projects: two lines that fade out
+   towards the edges, with the button between them */
+.detail-rule {
   display: flex;
   align-items: center;
   gap: 24px;
   width: 100%;
-  margin-top: 56px;
 }
 
-.detail-end::before,
-.detail-end::after {
+.detail-rule::before,
+.detail-rule::after {
   content: "";
   flex: 1;
   height: 1px;
   background: linear-gradient(to right, transparent, var(--lineColor));
 }
 
-.detail-end::after {
+.detail-rule::after {
   background: linear-gradient(to left, transparent, var(--lineColor));
+}
+
+/* ________ View all projects ________ */
+.detail-end {
+  margin-top: 56px;
 }
 
 .detail-all {
@@ -1249,6 +1362,10 @@ body:has(.navbar.is-open) .project-actions:not(.is-labelled) .action-btn {
 
 /* ________ Calmer motion ________ */
 @media (prefers-reduced-motion: reduce) {
+  .back-label,
+  .back-text,
+  .walk-panel,
+  .walk-chevron,
   .action-btn,
   .action-label,
   .detail-all i,
@@ -1336,14 +1453,23 @@ body:has(.navbar.is-open) .project-actions:not(.is-labelled) .action-btn {
   }
 }
 
-@media screen and (max-width: 560px) {
-  .detail-page {
-    padding: 0 16px;
-  }
-
+/* the floating buttons come 2px closer to the edges, as the theme button does */
+@media screen and (max-width: 480px) {
   .project-actions {
     top: 10px;
     right: 10px;
+  }
+
+  .back-btn {
+    top: 68px;
+    left: 10px;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  /* the title starts clear of the back button */
+  .detail-page {
+    padding: 44px 16px 0;
   }
 
   .feature-grid {
@@ -1366,7 +1492,7 @@ body:has(.navbar.is-open) .project-actions:not(.is-labelled) .action-btn {
     font-size: 16px;
   }
 
-  .detail-end {
+  .detail-rule {
     gap: 14px;
   }
 
