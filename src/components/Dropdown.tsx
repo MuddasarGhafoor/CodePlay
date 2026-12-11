@@ -1,12 +1,14 @@
 "use client"
 
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState, type ReactNode } from "react"
 
 export interface DropdownOption {
   value: string
   label: string
   /* how many projects this choice would show; dimmed when it is 0 */
   count?: number
+  /* shown before the label, in the list and on the button once chosen */
+  icon?: ReactNode
 }
 
 interface DropdownProps {
@@ -40,6 +42,8 @@ export default function Dropdown({
 
   const selectedIndex = Math.max(0, options.findIndex((option) => option.value === value))
   const selected = options[selectedIndex]
+  /* when some options have icons, every option keeps an icon's space, so the labels line up */
+  const hasIcons = options.some((option) => option.icon)
 
   /* close when clicking anywhere else */
   useEffect(() => {
@@ -131,6 +135,7 @@ export default function Dropdown({
       >
         <span className="dropdown-value">
           {prefix && <span className="dropdown-prefix">{prefix}</span>}
+          {selected?.icon && <span className="dropdown-icon" aria-hidden="true">{selected.icon}</span>}
           <span className={selectedIndex === 0 && !prefix ? "dropdown-placeholder" : ""}>
             {selected?.label}
           </span>
@@ -165,9 +170,13 @@ export default function Dropdown({
               onPointerEnter={() => setActive(index)}
               onClick={() => select(index)}
             >
+              {/* every option keeps the tick's space, so the labels line up */}
+              <span className="dropdown-check" aria-hidden="true">
+                {option.value === value && <i className="fa-solid fa-check"></i>}
+              </span>
+              {hasIcons && <span className="dropdown-icon" aria-hidden="true">{option.icon}</span>}
               <span className="dropdown-option-label">{option.label}</span>
               {option.count !== undefined && <span className="dropdown-count">{option.count}</span>}
-              {option.value === value && <i className="fa-solid fa-check" aria-hidden="true"></i>}
             </li>
           ))}
         </ul>

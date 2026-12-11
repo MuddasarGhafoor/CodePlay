@@ -20,10 +20,13 @@
 
 .project-page {
   --panelColor: var(--bgColor);
+  /* purple text: a lighter shade on the dark theme, where the base one is too dim to read */
+  --accentText: rgb(181, 123, 240);
 }
 
 :root[data-theme="light"] .project-page {
   --panelColor: var(--cardColor);
+  --accentText: var(--primaryColor);
 }
 
 /* ________ Header ________ */
@@ -93,7 +96,7 @@
 /* ________ Search and filters ________ */
 .filter-bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px 200px;
+  grid-template-columns: minmax(0, 1fr) 185px 185px 165px;
   gap: 10px;
   width: 100%;
 }
@@ -276,10 +279,9 @@
   z-index: 100;
   width: max-content;
   min-width: 100%;
-  max-width: 280px;
+  max-width: min(280px, calc(100vw - 32px));
   max-height: 290px;
   overflow-y: auto;
-  scrollbar-width: thin;
   padding: 6px;
   list-style: none;
   border-radius: 10px;
@@ -289,6 +291,34 @@
   box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
   outline: none;
   animation: dropdown-in 0.15s ease-out;
+}
+
+/* a slim scrollbar, kept off the rounded corners */
+.dropdown-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdown-list::-webkit-scrollbar-track {
+  margin: 8px 0;
+  background: transparent;
+}
+
+.dropdown-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--lineColor);
+}
+
+.dropdown-list::-webkit-scrollbar-thumb:hover {
+  background: var(--primaryColor);
+}
+
+/* firefox has no ::-webkit-scrollbar. set for every browser, these would
+   switch off the styles above in chrome and edge */
+@supports not selector(::-webkit-scrollbar) {
+  .dropdown-list {
+    scrollbar-width: thin;
+    scrollbar-color: var(--lineColor) transparent;
+  }
 }
 
 .dropdown.align-end .dropdown-list {
@@ -306,13 +336,39 @@
 .dropdown-option {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   padding: 8px 10px;
   border-radius: 7px;
   color: var(--darkGrayColor);
   font-size: 13px;
   cursor: pointer;
   user-select: none;
+}
+
+/* the tick's column, there on every option so the labels line up */
+.dropdown-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 12px;
+  color: var(--primaryColor);
+  font-size: 11px;
+}
+
+.dropdown-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+}
+
+.dropdown-icon .tech-svg {
+  width: 14px;
+  height: 14px;
+}
+
+.dropdown-icon .tech-fallback {
+  font-size: 12px;
 }
 
 .dropdown-option-label {
@@ -345,12 +401,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.dropdown-option > i {
-  width: 12px;
-  color: var(--primaryColor);
-  font-size: 11px;
-}
-
 /* ________ Results row ________ */
 .results-bar {
   display: flex;
@@ -358,16 +408,14 @@
   justify-content: space-between;
   gap: 12px;
   width: 100%;
+  /* the height of the clear button, so the row doesn't jump when it appears */
+  min-height: 42px;
   margin: 14px 0 28px;
   padding-bottom: 14px;
   border-bottom: var(--border);
 }
 
 .results-count {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
   margin: 0;
   font-size: 14px;
 }
@@ -396,16 +444,6 @@
 .clear-filters:focus-visible {
   border-color: var(--tertiaryColor);
   outline: none;
-}
-
-.sort-dropdown {
-  flex: none;
-  width: 170px;
-}
-
-.sort-dropdown .dropdown-btn {
-  height: 36px;
-  font-size: 13px;
 }
 
 /* ________ Empty state ________ */
@@ -568,7 +606,10 @@
   line-clamp: 2;
 }
 
+/* above the card's stretched link, so the icons can show their names */
 .project-tags {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -577,29 +618,113 @@
   padding: 16px 0;
   list-style: none;
   border-top: 1px dashed var(--lineColor);
+  cursor: pointer;
 }
 
-.tech-tag {
-  padding: 4px 11px;
-  border-radius: 999px;
+.tech-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   border: var(--border);
   background: var(--surfaceColor);
   color: var(--darkGrayColor);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
-/* the tech currently filtered by */
-.tech-tag.is-match {
-  border-color: var(--primaryColor);
-  background: var(--accentTint);
-  color: var(--whiteColor);
+.tech-svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.tech-fallback {
+  width: auto;
+  height: auto;
+  font-size: 14px;
 }
 
 .tech-more {
   color: var(--tertiaryColor);
+  font-size: 12px;
   font-weight: 700;
+}
+
+/* each logo turns its brand colour on hover, and while it's the tech filtered by */
+.tech-icon[data-tone]:hover,
+.tech-icon.is-match[data-tone] {
+  color: var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+}
+
+/* near-black logos (Next.js, Express) lighten on the dark theme, and pale
+   ones (JavaScript, React) darken on the light theme, so they stay visible */
+:root:not([data-theme="light"]) .tech-icon[data-tone="dark"]:hover,
+:root:not([data-theme="light"]) .tech-icon.is-match[data-tone="dark"] {
+  color: color-mix(in srgb, var(--brand) 15%, #fff);
+  border-color: var(--lineColor);
+  background: var(--surfaceStrongColor);
+}
+
+:root[data-theme="light"] .tech-icon[data-tone="light"]:hover,
+:root[data-theme="light"] .tech-icon.is-match[data-tone="light"] {
+  color: color-mix(in srgb, var(--brand) 70%, #000);
+}
+
+.tech-icon:not([data-tone]):hover,
+.tech-icon.is-match:not([data-tone]) {
+  color: var(--whiteColor);
+  border-color: var(--primaryColor);
+}
+
+/* name tooltips, for the tech icons and the footer links */
+.tech-icon::after,
+.card-icon::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 5;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--whiteColor);
+  color: var(--blackColor);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 4px;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+
+/* these sit near the card's edges, so their tooltips open inwards */
+.tech-more::after {
+  left: auto;
+  right: 0;
+  translate: 0 4px;
+}
+
+.card-icon::after {
+  left: 0;
+  translate: 0 4px;
+}
+
+.tech-icon:hover::after,
+.card-icon:hover::after,
+.card-icon:focus-visible::after {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.tech-more:hover::after,
+.card-icon:hover::after,
+.card-icon:focus-visible::after {
+  translate: 0 0;
 }
 
 .project-foot {
@@ -607,16 +732,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 18px;
+  min-height: 64px;
+  padding: 12px 16px;
   border-top: var(--border);
   background: var(--surfaceColor);
 }
 
-.card-icon,
-.card-icon-space {
-  flex: none;
-  width: 38px;
-  height: 38px;
+.card-links {
+  display: flex;
+  gap: 8px;
 }
 
 /* above the stretched link, so these open their own pages */
@@ -625,6 +749,8 @@
   z-index: 2;
   display: grid;
   place-items: center;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: var(--border);
   color: var(--darkGrayColor);
@@ -642,37 +768,22 @@
 }
 
 .view-btn {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 9px 20px;
+  gap: 8px;
+  margin-left: auto;
+  padding: 7px 16px;
   border-radius: 999px;
-  border: 1px solid var(--primaryColor);
-  background: var(--accentTint);
+  border: var(--border);
   color: var(--textColor);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
   transition: color 0.3s ease, border-color 0.3s ease;
 }
 
-/* the fill fades in on hover */
-.view-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, var(--primaryColor), var(--tertiaryColor));
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
 .view-btn i {
-  font-size: 12px;
+  font-size: 11px;
   transition: transform 0.3s ease;
 }
 
@@ -689,16 +800,12 @@
   }
 
   .project-card:hover .view-btn {
-    border-color: transparent;
-    color: #fff;
-  }
-
-  .project-card:hover .view-btn::before {
-    opacity: 1;
+    border-color: var(--primaryColor);
+    color: var(--accentText);
   }
 
   .project-card:hover .view-btn i {
-    transform: translateX(4px);
+    transform: translateX(3px);
   }
 }
 
@@ -706,7 +813,9 @@
   .project-card,
   .project-image,
   .view-btn i,
-  .dropdown-list {
+  .dropdown-list,
+  .tech-icon::after,
+  .card-icon::after {
     transition: none;
     animation: none;
   }
@@ -731,9 +840,9 @@
     font-size: 15px;
   }
 
-  /* search on its own row, the two filters side by side under it */
+  /* search on its own row, the three dropdowns side by side under it */
   .filter-bar {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .search-field {
@@ -763,8 +872,12 @@
     font-size: 13px;
   }
 
+  .filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .sort-dropdown {
-    width: 150px;
+    grid-column: 1 / -1;
   }
 
   .project-body {

@@ -11,12 +11,12 @@ export const showcaseProject: Project = {
   heroImage: "/codeplay.png",
 
   techStack: [
-    "Framework Alpha",
-    "Framework Beta",
-    "Library Gamma",
-    "Utility Delta",
-    "Platform Epsilon",
-    "Tool Zeta",
+    "HTML5",
+    "CSS",
+    "JavaScript",
+    "Sass",
+    "GSAP",
+    "Netlify",
   ],
 
   date: "2025-02-15",

@@ -11,12 +11,12 @@ export const demoProject: Project = {
   heroImage: "/codeplay.png",
 
   techStack: [
-    "Technology One",
-    "Technology Two",
-    "Technology Three",
-    "Technology Four",
-    "Technology Five",
-    "Technology Six",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Node.js",
+    "PostgreSQL",
   ],
 
   date: "2025-11-08",

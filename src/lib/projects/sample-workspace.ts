@@ -11,12 +11,13 @@ export const sampleWorkspace: Project = {
   heroImage: "/codeplay.png",
 
   techStack: [
-    "Framework Alpha",
-    "Library Beta",
-    "Tool Gamma",
-    "Platform Delta",
-    "Package Epsilon",
-    "Service Zeta",
+    "Vue.js",
+    "Vite",
+    "Firebase",
+    "Tailwind CSS",
+    "Chart.js",
+    "Figma",
+    "Vercel",
   ],
 
   date: "2025-06-20",

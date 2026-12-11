@@ -11,14 +11,14 @@ export const demoControlPanel: Project = {
   heroImage: "/codeplay.png",
 
   techStack: [
-    "Framework One",
-    "Framework Two",
-    "Library Three",
-    "Library Four",
-    "Platform Five",
-    "Utility Six",
-    "Database Seven",
-    "Service Eight",
+    "React",
+    "TypeScript",
+    "Redux",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "Docker",
+    "Jest",
   ],
 
   date: "2025-09-02",

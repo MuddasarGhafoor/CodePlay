@@ -3,12 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { useSearchParams } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import Dropdown, { type DropdownOption } from "@/components/Dropdown"
+import TechIcon, { brandStyle } from "@/components/TechIcon"
 import { projects, categories, techStack, projectYear, type Project } from "@/lib"
 
 const ALL = "all"
-const TAGS_SHOWN = 4
+/* a card shows up to this many tech icons; past it, one less and a "+N" */
+const ICONS_SHOWN = 6
 
 const sorts = [
   { value: "newest", label: "Newest" },
@@ -110,6 +112,7 @@ export default function ProjectBrowser({ initial = "", syncUrl = false }: { init
   const techOptions: DropdownOption[] = [ALL, ...techStack].map((value) => ({
     value,
     label: value === ALL ? "All tech" : value,
+    icon: value === ALL ? undefined : <TechIcon name={value} />,
     count: searched.filter((project) => usesTech(project, value) && inCategory(project, category)).length,
   }))
 
@@ -184,25 +187,9 @@ export default function ProjectBrowser({ initial = "", syncUrl = false }: { init
           options={techOptions}
           value={tech}
           onChange={(value) => update({ tech: value })}
+          align="end"
+          className="tech-dropdown"
         />
-      </div>
-
-      <div className="results-bar">
-        <p className="results-count">
-          <span aria-live="polite">
-            {filtering ? (
-              <>Showing <strong>{results.length}</strong> of {countLabel(projects.length)}</>
-            ) : (
-              <>Showing all <strong>{projects.length}</strong> projects</>
-            )}
-          </span>
-          {filtering && (
-            <button type="button" className="clear-filters" onClick={clearAll}>
-              <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-              Clear filters
-            </button>
-          )}
-        </p>
 
         <Dropdown
           label="Sort"
@@ -213,6 +200,23 @@ export default function ProjectBrowser({ initial = "", syncUrl = false }: { init
           align="end"
           className="sort-dropdown"
         />
+      </div>
+
+      <div className="results-bar">
+        <p className="results-count" aria-live="polite">
+          {filtering ? (
+            <>Showing <strong>{results.length}</strong> of {countLabel(projects.length)}</>
+          ) : (
+            <>Showing all <strong>{projects.length}</strong> projects</>
+          )}
+        </p>
+
+        {filtering && (
+          <button type="button" className="clear-filters" onClick={clearAll}>
+            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+            Clear filters
+          </button>
+        )}
       </div>
 
       {results.length === 0 ? (
@@ -239,10 +243,13 @@ export default function ProjectBrowser({ initial = "", syncUrl = false }: { init
 }
 
 function ProjectCard({ project, tech }: { project: Project; tech: string }) {
-  /* the tech being filtered by moves to the front, so it's always among the tags shown */
+  const router = useRouter()
+  const href = `/projects/${project.slug}`
+
+  /* the tech being filtered by moves to the front, so it's always among the icons shown */
   const tags = [...project.techStack].sort((a, b) => Number(b === tech) - Number(a === tech))
-  const shown = tags.slice(0, TAGS_SHOWN)
-  const hidden = tags.length - shown.length
+  const shown = tags.length <= ICONS_SHOWN ? tags : tags.slice(0, ICONS_SHOWN - 1)
+  const rest = tags.slice(shown.length)
 
   return (
     <article className="project-card">
@@ -264,56 +271,62 @@ function ProjectCard({ project, tech }: { project: Project; tech: string }) {
         </span>
         <h2 className="project-title">
           {/* this link stretches over the whole card */}
-          <Link href={`/projects/${project.slug}`} className="project-link">
+          <Link href={href} className="project-link">
             {project.title}
           </Link>
         </h2>
         <p className="project-desc">{project.shortDescription}</p>
       </div>
 
-      <ul className="project-tags" aria-label="Built with">
+      {/* sits above the card's link so each icon can show its name on hover;
+          a click here still opens the project */}
+      <ul className="project-tags" aria-label="Built with" onClick={() => router.push(href)}>
         {shown.map((tag) => (
-          <li key={tag} className={`tech-tag ${tag === tech ? "is-match" : ""}`}>{tag}</li>
+          <li key={tag} className={`tech-icon ${tag === tech ? "is-match" : ""}`} data-tip={tag} {...brandStyle(tag)}>
+            <TechIcon name={tag} />
+            <span className="visually-hidden">{tag}</span>
+          </li>
         ))}
-        {hidden > 0 && (
-          <li className="tech-tag tech-more" aria-label={`and ${hidden} more`}>+{hidden}</li>
+        {rest.length > 0 && (
+          <li className="tech-icon tech-more" data-tip={rest.join(", ")}>
+            <span aria-hidden="true">+{rest.length}</span>
+            <span className="visually-hidden">and {rest.join(", ")}</span>
+          </li>
         )}
       </ul>
 
       <div className="project-foot">
-        {project.liveUrl ? (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="card-icon"
-            aria-label={`Live demo of ${project.title} (opens in a new tab)`}
-            title="Live demo"
-          >
-            <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-        ) : (
-          <span className="card-icon-space" />
-        )}
+        {/* only the links a project has; none at all leaves just the button */}
+        <div className="card-links">
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-icon"
+              data-tip="Source code"
+              aria-label={`Source code of ${project.title} on GitHub (opens in a new tab)`}
+            >
+              <i className="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+          )}
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-icon"
+              data-tip="Live demo"
+              aria-label={`Live demo of ${project.title} (opens in a new tab)`}
+            >
+              <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          )}
+        </div>
 
         <span className="view-btn" aria-hidden="true">
           View project <i className="fa-solid fa-arrow-right"></i>
         </span>
-
-        {project.githubUrl ? (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="card-icon"
-            aria-label={`Source code of ${project.title} on GitHub (opens in a new tab)`}
-            title="Source code"
-          >
-            <i className="fa-brands fa-github" aria-hidden="true"></i>
-          </a>
-        ) : (
-          <span className="card-icon-space" />
-        )}
       </div>
     </article>
   )
