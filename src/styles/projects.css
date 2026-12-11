@@ -2,40 +2,128 @@
 .project-page {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  width: 100%;
+  /* 1128px inside: three 360px cards and their gaps */
+  max-width: 1168px;
+  padding: 0 20px;
+}
+
+/* the faint purple used for focus rings, tints and the card glow, and the
+   fill of cards and fields: the page colour in the dark theme, white in the
+   light one so they stand off the light page */
+.project-page,
+.dropdown {
+  --accentTint: rgba(138, 43, 226, 0.12);
+  --accentRing: 0 0 0 3px rgba(138, 43, 226, 0.2);
+}
+
+.project-page {
+  --panelColor: var(--bgColor);
+}
+
+:root[data-theme="light"] .project-page {
+  --panelColor: var(--cardColor);
+}
+
+/* ________ Header ________ */
+.projects-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 34px;
   text-align: center;
-  width: 95%;
 }
 
-.project-image {
-  object-fit: cover;
-  object-position: center;
-  transition: var(--transition);
+.projects-eyebrow {
+  color: var(--primaryColor);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  /* letter-spacing also trails the last letter, this keeps the word centred */
+  padding-left: 0.3em;
+  text-transform: uppercase;
 }
 
-.project-card:hover .project-image {
-  transform: scale(1.1);
+.projects-title {
+  color: var(--whiteColor);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  padding-left: 0.06em;
+}
+
+.projects-intro {
+  max-width: 600px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.projects-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+  padding: 6px 4px;
+  list-style: none;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--surfaceColor);
+}
+
+.projects-stats li {
+  padding: 1px 16px;
+  color: var(--darkGrayColor);
+  font-size: 13px;
+}
+
+.projects-stats li + li {
+  border-left: var(--border);
+}
+
+.projects-stats strong {
+  margin-right: 3px;
+  color: var(--whiteColor);
+  font-weight: 700;
 }
 
 /* ________ Search and filters ________ */
 .filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px 200px;
   gap: 10px;
   width: 100%;
-  max-width: 880px;
-  margin: 0 0 28px 0;
+}
+
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  color: var(--darkGrayColor);
+  font-size: 14px;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.search-field:focus-within .search-icon {
+  color: var(--primaryColor);
 }
 
 .search-box {
-  flex: 1;
-  min-width: 240px;
-  padding: 10px 15px;
-  border-radius: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 46px 0 42px;
+  border-radius: 10px;
   border: var(--border);
-  background: var(--bgColor);
+  background: var(--panelColor);
   color: var(--textColor);
   font-family: var(--font);
   font-size: 14px;
@@ -43,30 +131,96 @@
   transition: var(--transition);
 }
 
+/* the browser's own clear button, replaced by the one below */
+.search-box::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .search-box::placeholder {
   color: var(--darkGrayColor);
 }
 
+.search-box:hover {
+  border-color: var(--lineColor);
+}
+
 .search-box:focus {
   border-color: var(--primaryColor);
+  box-shadow: var(--accentRing);
+}
+
+.search-clear {
+  position: absolute;
+  right: 9px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surfaceStrongColor);
+  color: var(--darkGrayColor);
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.search-clear:hover,
+.search-clear:focus-visible {
+  color: var(--whiteColor);
+  background: var(--accentTint);
+  outline: none;
+}
+
+/* the "/" shortcut hint, hidden while typing and on touch screens */
+.search-key {
+  position: absolute;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: var(--border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surfaceColor);
+  color: var(--darkGrayColor);
+  font-family: var(--font);
+  font-size: 12px;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.search-field:focus-within .search-key {
+  opacity: 0;
+}
+
+@media (hover: none) {
+  .search-key {
+    display: none;
+  }
 }
 
 /* ________ Dropdown ________ */
 .dropdown {
   position: relative;
-  min-width: 190px;
+  min-width: 0;
 }
 
 .dropdown-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
+  gap: 12px;
   width: 100%;
-  padding: 10px 15px;
-  border-radius: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
   border: var(--border);
-  background: var(--bgColor);
+  background: var(--panelColor, var(--bgColor));
   color: var(--textColor);
   font-family: var(--font);
   font-size: 14px;
@@ -81,23 +235,36 @@
   border-color: var(--primaryColor);
 }
 
-.dropdown-btn span {
-  overflow: hidden;
+.dropdown-btn:focus-visible {
+  border-color: var(--primaryColor);
+  box-shadow: var(--accentRing);
+}
+
+.dropdown-value {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
   white-space: nowrap;
+}
+
+.dropdown-value span {
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.dropdown-prefix,
 .dropdown-placeholder {
   color: var(--darkGrayColor);
 }
 
-.dropdown-btn i {
-  font-size: 11px;
+.dropdown-btn > i {
+  flex: none;
   color: var(--darkGrayColor);
+  font-size: 11px;
   transition: var(--transition);
 }
 
-.dropdown.is-open .dropdown-btn i {
+.dropdown.is-open .dropdown-btn > i {
   color: var(--primaryColor);
   transform: rotate(180deg);
 }
@@ -106,200 +273,509 @@
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  right: 0;
   z-index: 100;
-  max-height: 260px;
+  width: max-content;
+  min-width: 100%;
+  max-width: 280px;
+  max-height: 290px;
   overflow-y: auto;
-  scrollbar-width: none;
+  scrollbar-width: thin;
   padding: 6px;
-  margin: 0;
   list-style: none;
-  border-radius: 8px;
+  border-radius: 10px;
   border: var(--border);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
   background: var(--transparentColor);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
+  outline: none;
+  animation: dropdown-in 0.15s ease-out;
 }
 
-.dropdown-list::-webkit-scrollbar {
-  display: none;
+.dropdown.align-end .dropdown-list {
+  left: auto;
+  right: 0;
+}
+
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 .dropdown-option {
-  display: block;
-  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 8px 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
+  border-radius: 7px;
   color: var(--darkGrayColor);
-  font-family: var(--font);
   font-size: 13px;
-  text-align: left;
   cursor: pointer;
-  transition: var(--transition);
+  user-select: none;
 }
 
-.dropdown-option:hover {
+.dropdown-option-label {
+  flex: 1;
+}
+
+.dropdown-option.is-active {
   color: var(--textColor);
   background: var(--surfaceStrongColor);
 }
 
-.dropdown-option.is-active {
+.dropdown-option.is-selected {
   color: var(--whiteColor);
-  background: var(--primaryColor);
+  font-weight: 600;
 }
 
-.empty-message {
-  margin: 40px 20px;
+/* nothing to show for this choice with the current search and filters */
+.dropdown-option.is-empty {
+  opacity: 0.45;
+}
+
+.dropdown-count {
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surfaceStrongColor);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.dropdown-option > i {
+  width: 12px;
+  color: var(--primaryColor);
+  font-size: 11px;
+}
+
+/* ________ Results row ________ */
+.results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 14px 0 28px;
+  padding-bottom: 14px;
+  border-bottom: var(--border);
+}
+
+.results-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.results-count strong {
+  color: var(--whiteColor);
+}
+
+.clear-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: var(--border);
+  background: transparent;
+  color: var(--tertiaryColor);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.clear-filters:hover,
+.clear-filters:focus-visible {
+  border-color: var(--tertiaryColor);
+  outline: none;
+}
+
+.sort-dropdown {
+  flex: none;
+  width: 170px;
+}
+
+.sort-dropdown .dropdown-btn {
+  height: 36px;
+  font-size: 13px;
+}
+
+/* ________ Empty state ________ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 440px;
+  margin: 20px auto;
+  padding: 40px 28px;
+  border: 1px dashed var(--lineColor);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.empty-state > i {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accentTint);
+  color: var(--primaryColor);
+  font-size: 18px;
+}
+
+.empty-state h2 {
+  color: var(--whiteColor);
+  font-size: 20px;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.clear-filters-btn {
+  margin-top: 6px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--primaryColor);
+  background: var(--accentTint);
+  color: var(--textColor);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.clear-filters-btn:hover,
+.clear-filters-btn:focus-visible {
+  background: var(--primaryColor);
+  color: #fff;
+  outline: none;
 }
 
 /* ________ Project cards ________ */
+/* as many columns of at least 300px as fit, so the cards line up with the
+   search row above at every width */
 .projects-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
   width: 100%;
 }
 
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  width: 380px;
-  border-radius: 10px;
-  background: var(--bgColor);
-  border: var(--border);
   overflow: hidden;
+  border-radius: 14px;
+  border: var(--border);
+  background: var(--panelColor);
+  text-align: center;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* keyboard focus lands on the title link, the whole card shows it */
+.project-card:has(.project-link:focus-visible) {
+  outline: 2px solid var(--primaryColor);
+  outline-offset: 3px;
 }
 
 .project-img {
   position: relative;
-  height: 220px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-bottom: var(--border);
+  background: var(--surfaceColor);
 }
 
-.project-content {
-  padding: 15px;
+.project-image {
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s ease;
+}
+
+.project-body {
+  /* takes the spare height, so the tags and footer line up across a row */
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 10px;
+  padding: 20px 22px 18px;
 }
 
 .project-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surfaceStrongColor);
   color: var(--darkGrayColor);
-  font-size: 12px;
-  letter-spacing: 1px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .meta-sep {
   color: var(--primaryColor);
+  font-weight: 900;
 }
 
 .project-title {
-  font-size: 24px;
   color: var(--whiteColor);
-  letter-spacing: 2px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+.project-link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+/* stretches the title link over the whole card, so anywhere on it opens the project */
+.project-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .project-desc {
-  color: var(--darkGrayColor);
-  font-size: 14px;
+  display: -webkit-box;
   margin: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
-.tech-stack {
+.project-tags {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin: 5px 0;
+  margin: 0 22px;
+  padding: 16px 0;
+  list-style: none;
+  border-top: 1px dashed var(--lineColor);
 }
 
 .tech-tag {
-  padding: 4px 12px;
-  border-radius: 20px;
+  padding: 4px 11px;
+  border-radius: 999px;
   border: var(--border);
   background: var(--surfaceColor);
   color: var(--darkGrayColor);
   font-size: 11px;
-  letter-spacing: 1px;
-  transition: var(--transition);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
-.tech-tag:hover {
-  color: var(--textColor);
+/* the tech currently filtered by */
+.tech-tag.is-match {
   border-color: var(--primaryColor);
+  background: var(--accentTint);
+  color: var(--whiteColor);
 }
 
-/* ________ Explore link ________ */
-.explore-btn {
-  justify-content: center;
-  align-items: center;
-  background-color: transparent;
+.tech-more {
   color: var(--tertiaryColor);
-  cursor: pointer;
-  display: flex;
-  font-size: 16px;
   font-weight: 700;
+}
+
+.project-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-top: var(--border);
+  background: var(--surfaceColor);
+}
+
+.card-icon,
+.card-icon-space {
+  flex: none;
+  width: 38px;
+  height: 38px;
+}
+
+/* above the stretched link, so these open their own pages */
+.card-icon {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: var(--border);
+  color: var(--darkGrayColor);
+  font-size: 15px;
   text-decoration: none;
-  outline: 0;
-  border: 0;
-  margin-top: 5px;
-}
-
-.explore-btn:before {
-  background-color: var(--whiteColor);
-  content: "";
-  display: inline-block;
-  height: 1px;
-  margin-right: 10px;
   transition: var(--transition);
-  width: 0;
 }
 
-.explore-btn:hover:before {
-  width: 50px;
+.card-icon:hover,
+.card-icon:focus-visible {
+  border-color: var(--primaryColor);
+  background: var(--accentTint);
+  color: var(--whiteColor);
+  outline: none;
 }
 
+.view-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--primaryColor);
+  background: var(--accentTint);
+  color: var(--textColor);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+/* the fill fades in on hover */
+.view-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--primaryColor), var(--tertiaryColor));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.view-btn i {
+  font-size: 12px;
+  transition: transform 0.3s ease;
+}
+
+/* hover effects only where there is a pointer, so they don't stick after a tap */
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(138, 43, 226, 0.6);
+    box-shadow: 0 22px 45px -20px rgba(138, 43, 226, 0.55);
+  }
+
+  .project-card:hover .project-image {
+    transform: scale(1.06);
+  }
+
+  .project-card:hover .view-btn {
+    border-color: transparent;
+    color: #fff;
+  }
+
+  .project-card:hover .view-btn::before {
+    opacity: 1;
+  }
+
+  .project-card:hover .view-btn i {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-image,
+  .view-btn i,
+  .dropdown-list {
+    transition: none;
+    animation: none;
+  }
+
+  .project-card:hover,
+  .project-card:hover .project-image,
+  .project-card:hover .view-btn i {
+    transform: none;
+  }
+}
 
 @media screen and (max-width: 768px) {
-  .dropdown {
-    flex: 1;
-    min-width: 140px;
+  .projects-header {
+    margin-bottom: 28px;
   }
 
-  .project-card {
-    width: 100%;
-    max-width: 340px;
+  .projects-title {
+    font-size: 40px;
   }
 
-  .project-img {
-    height: 180px;
+  .projects-intro {
+    font-size: 15px;
   }
 
-  .project-content {
-    padding: 12px;
-    gap: 8px;
+  /* search on its own row, the two filters side by side under it */
+  .filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-field {
+    grid-column: 1 / -1;
   }
 
   .project-title {
     font-size: 20px;
   }
+}
 
-  .project-desc {
+@media screen and (max-width: 480px) {
+  .project-page {
+    padding: 0 16px;
+  }
+
+  .projects-title {
+    font-size: 34px;
+  }
+
+  .projects-stats li {
+    padding: 1px 10px;
+    font-size: 12px;
+  }
+
+  .results-count {
     font-size: 13px;
   }
 
-  .tech-tag {
-    padding: 4px 10px;
-    font-size: 10px;
+  .sort-dropdown {
+    width: 150px;
   }
 
-  .explore-btn {
-    font-size: 14px;
+  .project-body {
+    padding: 18px 18px 16px;
+  }
+
+  .project-tags {
+    margin: 0 18px;
+  }
+
+  .project-foot {
+    padding: 12px 14px;
   }
 }
-

@@ -125,12 +125,3 @@ p {
   flex: 1 0 auto;
   margin: 90px 0 60px 0;
 }
-
-/* the standfirst paragraph at the top of the projects page */
-.page-intro {
-  max-width: 720px;
-  margin: 0 0 26px 0;
-  /* lines the text up with the narrower card column on small screens */
-  padding: 0 18px;
-  text-align: center;
-}
