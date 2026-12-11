@@ -1,5 +1,6 @@
 import Link from "next/link";
 import TypingHero from '@/components/TypingHero';
+import { PORTFOLIO_URL } from "@/lib";
 
 /* what the rotating line under the wordmark cycles through */
 const buildWords = ["Web Apps", "Mobile Apps", "Desktop Apps"];
@@ -41,7 +42,7 @@ export default function Home() {
         </div>
 
         <a
-          href="https://muddasar-ali.vercel.app/"
+          href={PORTFOLIO_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="portfolio-cta"

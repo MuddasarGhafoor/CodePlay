@@ -8,7 +8,7 @@ import CoverMedia from "@/components/CoverMedia"
 import ProjectActions from "@/components/ProjectActions"
 import ScreenshotGrid from "@/components/ScreenshotGrid"
 import Walkthrough from "@/components/Walkthrough"
-import { projects, projectYear, type Project } from "@/lib"
+import { CONTACT_URL, projects, projectYear, type Project } from "@/lib"
 import type { CSSProperties } from "react"
 
 interface ProjectPageProps {
@@ -201,6 +201,22 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <Walkthrough sections={project.sections} title={project.title} />
         </section>
       )}
+
+      {/* ________ Get in touch ________ */}
+      <section className="detail-cta" aria-labelledby="cta-title">
+        <div className="cta-text">
+          <span className="cta-eyebrow">Liked this project?</span>
+          <h2 id="cta-title" className="cta-title">
+            Let&apos;s build something like it for you.
+          </h2>
+          <p className="cta-line">I design and build web, mobile and desktop apps, from first idea to launch.</p>
+        </div>
+        <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="cta-btn">
+          Get in touch
+          <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <span className="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </section>
 
       {/* ________ The projects either side ________ */}
       {neighbours.length > 0 && (

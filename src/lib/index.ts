@@ -106,6 +106,10 @@ const allProjects: Project[] = [
   showcaseProject
 ]
 
+/* the main portfolio site, and its contact section */
+export const PORTFOLIO_URL = "https://muddasar-ali.vercel.app/"
+export const CONTACT_URL = `${PORTFOLIO_URL}#contact`
+
 /* newest first, so the grid never needs manual reordering */
 export const projects: Project[] = [...allProjects].sort(
   (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()

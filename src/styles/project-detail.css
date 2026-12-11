@@ -914,6 +914,98 @@ body:has(.navbar.is-open) .project-actions:not(.is-labelled) .action-btn {
 }
 
 /* ________ Previous and next ________ */
+/* ________ Get in touch ________ */
+/* a full-width banner: a purple glow from the top left corner over the panel,
+   the text on the left and one filled button on the right */
+.detail-cta {
+  --glow: 26%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+  margin-top: 72px;
+  padding: 48px 52px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--primaryColor) 35%, transparent);
+  background:
+    radial-gradient(120% 150% at 0% 0%, color-mix(in srgb, var(--primaryColor) var(--glow), transparent), transparent 55%),
+    radial-gradient(70% 120% at 100% 100%, color-mix(in srgb, var(--tertiaryColor) 8%, transparent), transparent 60%),
+    var(--panelColor);
+}
+
+:root[data-theme="light"] .detail-cta {
+  --glow: 14%;
+}
+
+.cta-text {
+  max-width: 600px;
+}
+
+.cta-eyebrow {
+  display: block;
+  color: var(--accentText);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.cta-title {
+  margin: 10px 0 0;
+  color: var(--whiteColor);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.cta-line {
+  margin: 12px 0 0;
+  color: var(--darkGrayColor);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* white text on purple in either theme */
+.cta-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--primaryColor);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cta-btn i {
+  font-size: 13px;
+  transition: translate 0.25s ease;
+}
+
+.cta-btn:hover,
+.cta-btn:focus-visible {
+  background: rgb(118, 28, 201);
+  box-shadow: 0 12px 30px -12px rgba(138, 43, 226, 0.7);
+  outline: none;
+}
+
+.cta-btn:focus-visible {
+  box-shadow: var(--accentRing);
+}
+
+.cta-btn:hover i,
+.cta-btn:focus-visible i {
+  translate: 3px 0;
+}
+
 /* the How it works rule above already divides it from the page */
 .detail-pager {
   display: grid;
@@ -1362,6 +1454,7 @@ body:has(.navbar.is-open) .project-actions:not(.is-labelled) .action-btn {
 
 /* ________ Calmer motion ________ */
 @media (prefers-reduced-motion: reduce) {
+  .cta-btn i,
   .back-label,
   .back-text,
   .walk-panel,
@@ -1422,6 +1515,18 @@ body:has(.navbar.is-open) .project-actions:not(.is-labelled) .action-btn {
     grid-template-columns: 1fr;
   }
 
+  /* the banner stacks and centres */
+  .detail-cta {
+    flex-direction: column;
+    gap: 26px;
+    padding: 40px 28px;
+    text-align: center;
+  }
+
+  .cta-title {
+    font-size: 26px;
+  }
+
   .pager-card.is-next {
     grid-column: auto;
   }
@@ -1470,6 +1575,20 @@ body:has(.navbar.is-open) .project-actions:not(.is-labelled) .action-btn {
   /* the title starts clear of the back button */
   .detail-page {
     padding: 44px 16px 0;
+  }
+
+  .detail-cta {
+    margin-top: 56px;
+    padding: 34px 20px;
+    border-radius: 16px;
+  }
+
+  .cta-title {
+    font-size: 23px;
+  }
+
+  .cta-line {
+    font-size: 14px;
   }
 
   .feature-grid {
