@@ -1,7 +1,7 @@
 import type { ContentBlock, RichTextNode } from "@/lib";
 
 /* no interactivity, so this renders on the server page and inside the
-   client accordion alike */
+   client screens (How it works) alike */
 
 const renderNodes = (nodes: RichTextNode[], keyPrefix: string) =>
   nodes.map((node, i) => {

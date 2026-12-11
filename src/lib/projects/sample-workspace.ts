@@ -59,11 +59,11 @@ export const sampleWorkspace: Project = {
     { label: "Uptime", value: "99.9%" },
   ],
 
-  deliverables: [
-    { title: "Task board", description: "Drag and drop states with instant updates for everyone." },
-    { title: "Role permissions", description: "Separate access for owners, editors and viewers." },
-    { title: "Activity history", description: "A readable trail of who changed what and when." },
-    { title: "Export tools", description: "One click export for reporting outside the app." },
+  features: [
+    { icon: "fa-solid fa-table-columns", title: "Task board", description: "Drag and drop states with instant updates for everyone." },
+    { icon: "fa-solid fa-users-gear", title: "Role permissions", description: "Separate access for owners, editors and viewers." },
+    { icon: "fa-solid fa-clock-rotate-left", title: "Activity history", description: "A readable trail of who changed what and when." },
+    { icon: "fa-solid fa-file-export", title: "Export tools", description: "One click export for reporting outside the app." },
   ],
 
   gallery: [
@@ -166,7 +166,6 @@ export const sampleWorkspace: Project = {
       id: "components",
       screenTitle: "Component Showcase",
       screenshot: "/codeplay.png",
-      imageOnRight: true,
 
       blocks: [
         {

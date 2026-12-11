@@ -58,11 +58,11 @@ export const showcaseProject: Project = {
     { label: "Build time", value: "3 weeks" },
   ],
 
-  deliverables: [
-    { title: "Landing page", description: "A single scrolling page written around one action." },
-    { title: "Motion pass", description: "Restrained animation that guides rather than distracts." },
-    { title: "Asset set", description: "Optimised images and icons sized for every breakpoint." },
-    { title: "Analytics hooks", description: "Events wired so each section can be measured." },
+  features: [
+    { icon: "fa-solid fa-window-maximize", title: "Landing page", description: "A single scrolling page written around one action." },
+    { icon: "fa-solid fa-wand-magic-sparkles", title: "Motion pass", description: "Restrained animation that guides rather than distracts." },
+    { icon: "fa-solid fa-images", title: "Asset set", description: "Optimised images and icons sized for every breakpoint." },
+    { icon: "fa-solid fa-chart-line", title: "Analytics hooks", description: "Events wired so each section can be measured." },
   ],
 
   gallery: [
@@ -162,7 +162,6 @@ export const showcaseProject: Project = {
       id: "layout",
       screenTitle: "Layout Preview",
       screenshot: "/codeplay.png",
-      imageOnRight: true,
 
       blocks: [
         {

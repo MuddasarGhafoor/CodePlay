@@ -128,13 +128,13 @@ export default function ProjectBrowser({ initial = "", syncUrl = false }: { init
 
   return (
     <div className="project-page">
-      <header className="projects-header">
-        <span className="projects-eyebrow">Portfolio</span>
-        <h1 className="projects-title">Projects</h1>
-        <p className="projects-intro">
+      <header className="page-header projects-header">
+        <span className="page-eyebrow">Portfolio</span>
+        <h1 className="page-title">Projects</h1>
+        <p className="page-intro">
           My major projects, from full web apps to mobile apps, each with screenshots, the tech behind it and how it works.
         </p>
-        <ul className="projects-stats">
+        <ul className="stat-strip">
           <li><strong>{projects.length}</strong> projects</li>
           <li><strong>{categories.length}</strong> categories</li>
           <li><strong>{techStack.length}</strong> technologies</li>

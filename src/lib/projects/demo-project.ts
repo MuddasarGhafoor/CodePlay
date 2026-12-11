@@ -60,11 +60,11 @@ export const demoProject: Project = {
     { label: "Delivery", value: "6 weeks" },
   ],
 
-  deliverables: [
-    { title: "Responsive interface", description: "Every screen laid out for phone, tablet and desktop." },
-    { title: "Component library", description: "Reusable pieces the team can extend without redesigning." },
-    { title: "Documentation", description: "A written handover covering setup, structure and deployment." },
-    { title: "Deployment pipeline", description: "Automated builds so a push reaches production safely." },
+  features: [
+    { icon: "fa-solid fa-mobile-screen", title: "Responsive interface", description: "Every screen laid out for phone, tablet and desktop." },
+    { icon: "fa-solid fa-cubes", title: "Component library", description: "Reusable pieces the team can extend without redesigning." },
+    { icon: "fa-solid fa-book-open", title: "Documentation", description: "A written handover covering setup, structure and deployment." },
+    { icon: "fa-solid fa-rocket", title: "Deployment pipeline", description: "Automated builds so a push reaches production safely." },
   ],
 
   gallery: [
@@ -166,7 +166,6 @@ export const demoProject: Project = {
       id: "features",
       screenTitle: "Features Section",
       screenshot: "/codeplay.png",
-      imageOnRight: true,
 
       blocks: [
         {

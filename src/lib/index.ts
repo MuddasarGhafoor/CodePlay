@@ -32,23 +32,25 @@ export type ContentBlock =
   };
 
 
+/* one screen in "How it works"; the rows swap image sides on their own */
 export interface ProjectDetailSection {
   id: string;
   screenTitle: string;
   blocks: ContentBlock[];
   screenshot: string;
-  imageOnRight?: boolean;
 }
 
-/* a single headline number, shown in the results row */
+/* a single headline number, shown in the stat strip under the title */
 export interface ProjectMetric {
   label: string;
   value: string;
 }
 
-export interface ProjectDeliverable {
+export interface ProjectFeature {
   title: string;
   description?: string;
+  /* a Font Awesome class, e.g. "fa-solid fa-rocket"; a tick when left out */
+  icon?: string;
 }
 
 export interface ProjectShot {
@@ -69,22 +71,26 @@ export interface Project {
 
   techStack: string[];
 
-  /* the accordion at the foot of the page, one entry per screen */
+  /* "How it works", one row per screen */
   sections: ProjectDetailSection[];
 
   /* one line under the title, kept shorter than the card description */
   tagline?: string;
 
-  /* an mp4 in public/, or a youtube or vimeo embed url */
+  /* plays in the cover: an mp4 in public/, or a youtube or vimeo embed url */
   demoVideo?: string;
 
+  /* "The challenge" and "My approach" */
   problem?: ContentBlock[];
   solution?: ContentBlock[];
+  /* the intro under the title */
   overview?: ContentBlock[];
 
   metrics?: ProjectMetric[];
-  deliverables?: ProjectDeliverable[];
+  features?: ProjectFeature[];
   gallery?: ProjectShot[];
+  /* "tall" for phone screenshots: taller frames, more to a row */
+  galleryShape?: "wide" | "tall";
 
   liveUrl?: string;
   githubUrl?: string;

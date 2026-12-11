@@ -1,230 +1,261 @@
-import { notFound } from "next/navigation";
-import Image from "next/image";
-import Link from "next/link";
-import RichText from "@/components/RichText";
-import VideoDialog from "@/components/VideoDialog";
-import ProjectAccordion from "@/components/ProjectAccordion";
-import { projects, projectYear } from "@/lib";
+import { notFound } from "next/navigation"
+import type { Metadata } from "next"
+import Image from "next/image"
+import Link from "next/link"
+import RichText from "@/components/RichText"
+import TechIcon, { brandStyle } from "@/components/TechIcon"
+import CoverMedia from "@/components/CoverMedia"
+import ScreenshotGrid from "@/components/ScreenshotGrid"
+import Walkthrough from "@/components/Walkthrough"
+import { projects, projectYear, type Project } from "@/lib"
 
 interface ProjectPageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>
+}
+
+const STATUS: Record<NonNullable<Project["status"]>, string> = {
+  completed: "Completed",
+  "in-progress": "In progress",
+  archived: "Archived",
 }
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return projects.map((project) => ({ slug: project.slug }))
 }
 
-export async function generateMetadata({ params }: ProjectPageProps) {
-  const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+  const { slug } = await params
+  const project = projects.find((p) => p.slug === slug)
+  if (!project) return {}
 
-  if (!project) return {};
-
+  const description = project.tagline || project.shortDescription
   return {
-    title: `${project.title} | CODEPLAY`,
-    description: project.tagline || project.shortDescription,
-  };
+    title: `${project.title} · CODEPLAY`,
+    description,
+    /* the cover is the picture shown when the page is shared */
+    openGraph: { title: project.title, description, type: "article", images: [project.heroImage] },
+  }
 }
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
-  const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const { slug } = await params
+  const project = projects.find((p) => p.slug === slug)
+  if (!project) notFound()
 
-  if (!project) notFound();
+  const features = project.features ?? []
+  const gallery = project.gallery ?? []
+  const metrics = project.metrics ?? []
+
+  /* the sections this project has, for the "On this page" links */
+  const contents = [
+    { id: "challenge", label: "Challenge", show: Boolean(project.problem || project.solution) },
+    { id: "features", label: "Key features", show: features.length > 0 },
+    { id: "stack", label: "Tech stack", show: project.techStack.length > 0 },
+    { id: "screenshots", label: "Screenshots", show: gallery.length > 0 },
+    { id: "how-it-works", label: "How it works", show: project.sections.length > 0 },
+  ].filter((section) => section.show)
+
+  /* the projects either side in the grid's order (newest first), wrapping round at the ends */
+  const at = projects.indexOf(project)
+  const newer = projects[(at - 1 + projects.length) % projects.length]
+  const older = projects[(at + 1) % projects.length]
+  const neighbours = [
+    { project: newer, label: "Previous project", side: "prev" },
+    { project: older, label: "Next project", side: "next" },
+  ].filter((item, i, all) => item.project !== project && (i === 1 || item.project !== all[1].project))
 
   return (
-    <div className="single-project-root">
-      {/* ________ Top bar ________ */}
-      <div className="single-project-top-header">
-        <Link href="/projects" className="single-project-back-link">
-          <i className="fas fa-arrow-left"></i>
-          Back to Projects
-        </Link>
+    <article className="detail-page">
+      <Link href="/projects" className="detail-back">
+        <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        All projects
+      </Link>
 
-        <div className="single-project-actions">
-          {project.demoVideo && (
-            <VideoDialog src={project.demoVideo} title={project.title} />
-          )}
+      {/* ________ Title, intro, numbers and links ________ */}
+      <header className="page-header detail-header">
+        <span className="page-eyebrow">Case study</span>
+        <h1 className="page-title">{project.title}</h1>
+        <p className="page-intro detail-lead">{project.tagline || project.shortDescription}</p>
 
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="single-project-action-btn live-demo"
-            >
-              <i className="fa-solid fa-arrow-right"></i>
-              Live Demo
-            </a>
-          )}
-
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="single-project-action-btn github-link"
-            >
-              <i className="fab fa-github"></i>
-              View Source
-            </a>
-          )}
-        </div>
-      </div>
-
-      {/* ________ Title ________ */}
-      <section className="single-project-hero">
-        <span className="single-project-meta">
-          {project.category} <span className="meta-sep">/</span>{" "}
-          {projectYear(project)}
-          {project.role && (
-            <>
-              {" "}
-              <span className="meta-sep">/</span> {project.role}
-            </>
-          )}
-        </span>
-
-        <h1 className="single-project-title">{project.title}</h1>
-
-        <p className="single-project-subtitle">
-          {project.tagline || project.shortDescription}
-        </p>
-      </section>
-
-      {/* ________ Cover ________ */}
-      <div className="single-project-cover">
-        <Image
-          src={project.heroImage}
-          alt={project.title}
-          fill
-          sizes="(max-width: 1200px) 95vw, 1100px"
-          className="single-project-cover-image"
-          priority
-        />
-      </div>
-
-      {/* ________ Problem and solution ________ */}
-      {(project.problem || project.solution) && (
-        <div className="project-split">
-          {project.problem && (
-            <article className="project-panel problem">
-              <span className="panel-label">The Problem</span>
-              <h2 className="panel-heading">What they needed</h2>
-              <RichText blocks={project.problem} idPrefix="problem" />
-            </article>
-          )}
-
-          {project.solution && (
-            <article className="project-panel solution">
-              <span className="panel-label">The Solution</span>
-              <h2 className="panel-heading">What I delivered</h2>
-              <RichText blocks={project.solution} idPrefix="solution" />
-            </article>
-          )}
-        </div>
-      )}
-
-      {/* ________ Overview ________ */}
-      {project.overview && (
-        <section className="project-section">
-          <h2 className="section-heading">Project Overview</h2>
-          <div className="section-body">
+        {project.overview && (
+          <div className="detail-overview">
             <RichText blocks={project.overview} idPrefix="overview" />
           </div>
+        )}
+
+        {metrics.length > 0 && (
+          <ul className="stat-strip" aria-label="Key numbers">
+            {metrics.map((metric) => (
+              <li key={metric.label}>
+                <strong>{metric.value}</strong> {metric.label}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {(project.liveUrl || project.githubUrl) && (
+          <div className="detail-actions">
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="detail-btn is-primary">
+                Live demo
+                <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            )}
+            {project.githubUrl && (
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="detail-btn">
+                <i className="fa-brands fa-github" aria-hidden="true"></i>
+                Source code
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            )}
+          </div>
+        )}
+      </header>
+
+      {/* ________ Cover and facts ________ */}
+      <CoverMedia image={project.heroImage} title={project.title} video={project.demoVideo} />
+
+      <dl className="detail-facts">
+        {project.role && (
+          <div>
+            <dt>Role</dt>
+            <dd>{project.role}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Year</dt>
+          <dd>{projectYear(project)}</dd>
+        </div>
+        <div>
+          <dt>Category</dt>
+          <dd>{project.category}</dd>
+        </div>
+        {project.status && (
+          <div>
+            <dt>Status</dt>
+            <dd>
+              <span className={`status-dot is-${project.status}`} aria-hidden="true"></span>
+              {STATUS[project.status]}
+            </dd>
+          </div>
+        )}
+      </dl>
+
+      {contents.length > 1 && (
+        <nav className="detail-toc" aria-label="On this page">
+          <span className="detail-toc-label">On this page</span>
+          <ul>
+            {contents.map((section) => (
+              <li key={section.id}>
+                <a href={`#${section.id}`}>{section.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
+      {/* ________ The challenge and my approach ________ */}
+      {(project.problem || project.solution) && (
+        <section id="challenge" className="detail-section challenge-grid">
+          {project.problem && (
+            <div className="challenge-panel is-problem">
+              <span className="challenge-icon" aria-hidden="true">
+                <i className="fa-solid fa-bullseye"></i>
+              </span>
+              <h2 className="challenge-title">The challenge</h2>
+              <RichText blocks={project.problem} idPrefix="problem" />
+            </div>
+          )}
+          {project.solution && (
+            <div className="challenge-panel is-solution">
+              <span className="challenge-icon" aria-hidden="true">
+                <i className="fa-solid fa-lightbulb"></i>
+              </span>
+              <h2 className="challenge-title">My approach</h2>
+              <RichText blocks={project.solution} idPrefix="solution" />
+            </div>
+          )}
         </section>
       )}
 
-      {/* ________ Key metrics ________ */}
-      {project.metrics && project.metrics.length > 0 && (
-        <section className="project-section">
-          <h2 className="section-heading">Key Metrics</h2>
-          <div className="metric-row">
-            {project.metrics.map((metric) => (
-              <div key={metric.label} className="metric-card">
-                <span className="metric-value">{metric.value}</span>
-                <span className="metric-label">{metric.label}</span>
-              </div>
+      {/* ________ Key features ________ */}
+      {features.length > 0 && (
+        <section id="features" className="detail-section">
+          <h2 className="detail-heading">Key features</h2>
+          <ul className="feature-grid">
+            {features.map((feature) => (
+              <li key={feature.title} className="feature-card">
+                <span className="feature-icon" aria-hidden="true">
+                  <i className={feature.icon ?? "fa-solid fa-check"}></i>
+                </span>
+                <h3 className="feature-title">{feature.title}</h3>
+                {feature.description && <p className="feature-desc">{feature.description}</p>}
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
       {/* ________ Tech stack ________ */}
-      <section className="project-section">
-        <h2 className="section-heading">Tech Stack</h2>
-        <div className="tech-stack">
-          {project.techStack.map((tag) => (
-            <span key={tag} className="tech-tag">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* ________ Deliverables ________ */}
-      {project.deliverables && project.deliverables.length > 0 && (
-        <section className="project-section">
-          <h2 className="section-heading">Deliverables</h2>
-          <div className="deliverable-grid">
-            {project.deliverables.map((item) => (
-              <div key={item.title} className="deliverable-card">
-                <i className="fa-solid fa-check deliverable-icon"></i>
-                <div>
-                  <h3 className="deliverable-title">{item.title}</h3>
-                  {item.description && (
-                    <p className="deliverable-desc">{item.description}</p>
-                  )}
-                </div>
-              </div>
+      {project.techStack.length > 0 && (
+        <section id="stack" className="detail-section">
+          <h2 className="detail-heading">Tech stack</h2>
+          {/* round logos, like the cards; each widens on hover to show its name */}
+          <ul className="stack-list">
+            {project.techStack.map((tech) => (
+              <li key={tech} className="stack-chip" {...brandStyle(tech)}>
+                <TechIcon name={tech} />
+                <span className="stack-name">{tech}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
       {/* ________ Screenshots ________ */}
-      {project.gallery && project.gallery.length > 0 && (
-        <section className="project-section">
-          <h2 className="section-heading">Screenshots</h2>
-          <div className="shot-row">
-            {project.gallery.map((shot, i) => (
-              <figure key={`${shot.src}-${i}`} className="shot">
-                <div className="shot-frame">
-                  <Image
-                    src={shot.src}
-                    alt={shot.caption || `${project.title} screenshot ${i + 1}`}
-                    fill
-                    sizes="320px"
-                    className="shot-image"
-                  />
-                </div>
-                {shot.caption && (
-                  <figcaption className="shot-caption">{shot.caption}</figcaption>
-                )}
-              </figure>
-            ))}
-          </div>
+      {gallery.length > 0 && (
+        <section id="screenshots" className="detail-section">
+          <h2 className="detail-heading">Screenshots</h2>
+          <ScreenshotGrid shots={gallery} title={project.title} shape={project.galleryShape} />
         </section>
       )}
 
-      {/* ________ Walkthrough ________ */}
+      {/* ________ How it works ________ */}
       {project.sections.length > 0 && (
-        <>
-          <hr className="project-separator" />
-
-          <section className="project-section">
-            <h2 className="section-heading">How It Works</h2>
-            <ProjectAccordion sections={project.sections} />
-          </section>
-        </>
+        <section id="how-it-works" className="detail-section">
+          <h2 className="detail-heading">How it works</h2>
+          <Walkthrough sections={project.sections} title={project.title} />
+        </section>
       )}
 
-      <div className="single-project-cta-area">
-        <Link href="/projects" className="portfolio-link">
-          <i className="fas fa-arrow-left"></i>
-          More Projects
-        </Link>
-      </div>
-    </div>
-  );
+      {/* ________ The projects either side ________ */}
+      {neighbours.length > 0 && (
+        <nav className="detail-pager" aria-label="More projects">
+          {neighbours.map(({ project: other, label, side }) => (
+            <Link key={side} href={`/projects/${other.slug}`} className={`pager-card is-${side}`}>
+              <span className="pager-thumb">
+                <Image src={other.heroImage} alt="" fill sizes="120px" className="pager-image" />
+              </span>
+              <span className="pager-text">
+                <span className="pager-label">
+                  {side === "prev" && <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>}
+                  {label}
+                  {side === "next" && <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>}
+                </span>
+                <span className="pager-title">{other.title}</span>
+                <span className="pager-meta">
+                  {other.category} · {projectYear(other)}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </nav>
+      )}
+
+      <Link href="/projects" className="detail-all">
+        View all projects
+      </Link>
+    </article>
+  )
 }

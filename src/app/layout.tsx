@@ -8,6 +8,8 @@ import ScrollToTop from "@/components/ScrollToTop";
 import { themeScript } from "@/lib/theme";
 
 export const metadata: Metadata = {
+  /* turns paths such as a project's cover into full links for share previews */
+  metadataBase: new URL("https://codeplay-steel.vercel.app"),
   title: "CODEPLAY",
   description:
     "CodePlay is a growing collection of the major projects Muddasar Ali Ghafoor builds: full web and mobile apps, with machine learning and more on the way.",

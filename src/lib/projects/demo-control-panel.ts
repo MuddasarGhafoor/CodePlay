@@ -60,11 +60,11 @@ export const demoControlPanel: Project = {
     { label: "Errors cut", value: "70%" },
   ],
 
-  deliverables: [
-    { title: "Data tables", description: "Sortable, filterable views over large record sets." },
-    { title: "Validation layer", description: "Rules that stop bad data before it is written." },
-    { title: "Audit logging", description: "Every write recorded against the user who made it." },
-    { title: "Access control", description: "Permissions scoped per screen and per action." },
+  features: [
+    { icon: "fa-solid fa-table", title: "Data tables", description: "Sortable, filterable views over large record sets." },
+    { icon: "fa-solid fa-shield-halved", title: "Validation layer", description: "Rules that stop bad data before it is written." },
+    { icon: "fa-solid fa-clipboard-list", title: "Audit logging", description: "Every write recorded against the user who made it." },
+    { icon: "fa-solid fa-user-lock", title: "Access control", description: "Permissions scoped per screen and per action." },
   ],
 
   gallery: [
@@ -165,7 +165,6 @@ export const demoControlPanel: Project = {
       screenTitle: "Workspace",
 
       screenshot: "/codeplay.png",
-      imageOnRight: true,
 
       blocks: [
         {
@@ -272,7 +271,6 @@ export const demoControlPanel: Project = {
       screenTitle: "Summary",
 
       screenshot: "/codeplay.png",
-      imageOnRight: true,
 
       blocks: [
         {
