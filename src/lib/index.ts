@@ -3,6 +3,7 @@ import { meerPortfolio } from "./projects/meer-portfolio";
 import { codeNotebook } from "./projects/code-notebook";
 import { furqanPortfolio } from "./projects/furqan-portfolio";
 import { portfolioProject } from "./projects/portfolio-project";
+import { havePortfolio } from "./projects/have-portfolio";
 import { demoProject } from "./projects/demo-project";
 import { sampleWorkspace } from "./projects/sample-workspace";
 import { demoControlPanel } from "./projects/demo-control-panel";
@@ -110,6 +111,7 @@ const allProjects: Project[] = [
   codeNotebook,
   furqanPortfolio,
   portfolioProject,
+  havePortfolio,
   demoProject,
   sampleWorkspace,
   demoControlPanel,
