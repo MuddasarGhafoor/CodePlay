@@ -4,10 +4,11 @@ import { codeNotebook } from "./projects/code-notebook";
 import { furqanPortfolio } from "./projects/furqan-portfolio";
 import { portfolioProject } from "./projects/portfolio-project";
 import { havePortfolio } from "./projects/have-portfolio";
-import { demoProject } from "./projects/demo-project";
-import { sampleWorkspace } from "./projects/sample-workspace";
-import { demoControlPanel } from "./projects/demo-control-panel";
-import { showcaseProject } from "./projects/showcase-project";
+import { dsaVisuals } from "./projects/dsa-visuals";
+import { cuiGrades } from "./projects/cui-grades";
+import { pydp } from "./projects/pydp";
+import { teamPlanner } from "./projects/team-planner";
+import { htmlPortfolios } from "./projects/html-portfolios";
 
 export type RichTextNode =
   | { type: "text"; value: string }
@@ -106,16 +107,17 @@ export interface Project {
 }
 
 const allProjects: Project[] = [
+  dsaVisuals,
+  cuiGrades,
+  pydp,
+  teamPlanner,
+  htmlPortfolios,
   fdtms,
   meerPortfolio,
   codeNotebook,
   furqanPortfolio,
   portfolioProject,
   havePortfolio,
-  demoProject,
-  sampleWorkspace,
-  demoControlPanel,
-  showcaseProject
 ]
 
 /* the main portfolio site, and its contact section */

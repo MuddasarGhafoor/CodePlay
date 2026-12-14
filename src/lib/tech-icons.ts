@@ -6,16 +6,16 @@
    projects' techStack lists. a name with no row shows a generic code icon */
 import {
   siAndroid, siAngular, siAnaconda, siApollographql, siAppwrite, siAuth0, siBabel, siBootstrap,
-  siChakraui, siChartdotjs, siClerk, siCplusplus, siCss, siCypress, siDart, siDjango, siDocker,
+  siChakraui, siChartdotjs, siClerk, siCplusplus, siCss, siCypress, siDart, siDatefns, siDjango, siDocker,
   siDotnet, siElectron, siEslint, siExpo, siExpress, siFastapi, siFigma, siFirebase, siFlask,
   siFlutter, siFontawesome, siFramer, siGit, siGithub, siGo, siGooglecloud, siGooglecolab, siGraphql, siGsap,
   siHtml5, siHuggingface, siIonic, siJavascript, siJest, siJquery, siJson, siJupyter, siKaggle, siKeras, siKotlin,
-  siKubernetes, siLangchain, siLaravel, siLinux, siMarkdown, siMongodb, siMui, siMysql, siNeon, siNestjs, siNetlify,
+  siKubernetes, siLangchain, siLaravel, siLinux, siLucide, siMarkdown, siMongodb, siMui, siMysql, siNeon, siNestjs, siNetlify,
   siNextdotjs, siNginx, siNodedotjs, siNpm, siNumpy, siOpencv, siPandas, siPhp, siPlotly, siPnpm,
   siPostgresql, siPostman, siPrettier, siPrisma, siPython, siPytorch, siRadixui, siReact,
   siReactquery, siReactrouter, siRedis, siRedux, siRust, siSass, siScikitlearn, siShadcnui,
   siShopify, siSocketdotio, siSqlite, siStorybook, siStreamlit, siStripe, siStyledcomponents,
-  siSupabase, siSvelte, siSwift, siTailwindcss, siTensorflow, siThreedotjs, siTrpc, siTypescript,
+  siSupabase, siSvelte, siSvg, siSwift, siTailwindcss, siTensorflow, siThreedotjs, siTrpc, siTypescript,
   siUbuntu, siVercel, siVite, siVitest, siVuedotjs, siWebgl, siWebpack, siWordpress, siYarn, siZod,
   type SimpleIcon,
 } from "simple-icons"
@@ -115,7 +115,7 @@ const rows: [string[], SimpleIcon][] = [
 
   /* tools and hosting */
   [["Git"], siGit],
-  [["GitHub"], siGithub],
+  [["GitHub", "GitHub Pages"], siGithub],
   [["Docker"], siDocker],
   [["Kubernetes"], siKubernetes],
   [["Google Cloud", "GCP"], siGooglecloud],
@@ -139,6 +139,9 @@ const rows: [string[], SimpleIcon][] = [
   [["Markdown"], siMarkdown],
   [["JSON"], siJson],
   [["Ionicons", "Ionic"], siIonic],
+  [["Lucide", "Lucide React"], siLucide],
+  [["SVG"], siSvg],
+  [["date-fns"], siDatefns],
   [["WordPress"], siWordpress],
   [["Shopify"], siShopify],
 ]
