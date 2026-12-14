@@ -16,7 +16,7 @@ import {
   siReactquery, siReactrouter, siRedis, siRedux, siRust, siSass, siScikitlearn, siShadcnui,
   siShopify, siSocketdotio, siSqlite, siStorybook, siStreamlit, siStripe, siStyledcomponents,
   siSupabase, siSvelte, siSwift, siTailwindcss, siTensorflow, siThreedotjs, siTrpc, siTypescript,
-  siUbuntu, siVercel, siVite, siVitest, siVuedotjs, siWebpack, siWordpress, siYarn, siZod,
+  siUbuntu, siVercel, siVite, siVitest, siVuedotjs, siWebgl, siWebpack, siWordpress, siYarn, siZod,
   type SimpleIcon,
 } from "simple-icons"
 
@@ -57,6 +57,7 @@ const rows: [string[], SimpleIcon][] = [
   [["Framer Motion", "Motion", "Framer"], siFramer],
   [["GSAP"], siGsap],
   [["Three.js"], siThreedotjs],
+  [["WebGL"], siWebgl],
   [["Chart.js"], siChartdotjs],
   [["Zod"], siZod],
   [["Vite"], siVite],
