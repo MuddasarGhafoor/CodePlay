@@ -1,3 +1,4 @@
+import { fdtms } from "./projects/fdtms";
 import { demoProject } from "./projects/demo-project";
 import { sampleWorkspace } from "./projects/sample-workspace";
 import { demoControlPanel } from "./projects/demo-control-panel";
@@ -100,6 +101,7 @@ export interface Project {
 }
 
 const allProjects: Project[] = [
+  fdtms,
   demoProject,
   sampleWorkspace,
   demoControlPanel,
