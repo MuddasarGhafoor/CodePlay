@@ -10,7 +10,7 @@ import {
   siDotnet, siElectron, siEslint, siExpo, siExpress, siFastapi, siFigma, siFirebase, siFlask,
   siFlutter, siFontawesome, siFramer, siGit, siGithub, siGo, siGooglecloud, siGooglecolab, siGraphql, siGsap,
   siHtml5, siHuggingface, siJavascript, siJest, siJquery, siJupyter, siKaggle, siKeras, siKotlin,
-  siKubernetes, siLangchain, siLaravel, siLinux, siMongodb, siMui, siMysql, siNeon, siNestjs, siNetlify,
+  siKubernetes, siLangchain, siLaravel, siLinux, siMarkdown, siMongodb, siMui, siMysql, siNeon, siNestjs, siNetlify,
   siNextdotjs, siNginx, siNodedotjs, siNpm, siNumpy, siOpencv, siPandas, siPhp, siPlotly, siPnpm,
   siPostgresql, siPostman, siPrettier, siPrisma, siPython, siPytorch, siRadixui, siReact,
   siReactquery, siReactrouter, siRedis, siRedux, siRust, siSass, siScikitlearn, siShadcnui,
@@ -135,6 +135,7 @@ const rows: [string[], SimpleIcon][] = [
   [["Yarn"], siYarn],
   [["Figma"], siFigma],
   [["Font Awesome"], siFontawesome],
+  [["Markdown"], siMarkdown],
   [["WordPress"], siWordpress],
   [["Shopify"], siShopify],
 ]
