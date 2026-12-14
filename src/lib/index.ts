@@ -1,4 +1,5 @@
 import { fdtms } from "./projects/fdtms";
+import { meerPortfolio } from "./projects/meer-portfolio";
 import { demoProject } from "./projects/demo-project";
 import { sampleWorkspace } from "./projects/sample-workspace";
 import { demoControlPanel } from "./projects/demo-control-panel";
@@ -102,6 +103,7 @@ export interface Project {
 
 const allProjects: Project[] = [
   fdtms,
+  meerPortfolio,
   demoProject,
   sampleWorkspace,
   demoControlPanel,

@@ -8,7 +8,7 @@ import {
   siAndroid, siAngular, siAnaconda, siApollographql, siAppwrite, siAuth0, siBabel, siBootstrap,
   siChakraui, siChartdotjs, siClerk, siCplusplus, siCss, siCypress, siDart, siDjango, siDocker,
   siDotnet, siElectron, siEslint, siExpo, siExpress, siFastapi, siFigma, siFirebase, siFlask,
-  siFlutter, siFramer, siGit, siGithub, siGo, siGooglecloud, siGooglecolab, siGraphql, siGsap,
+  siFlutter, siFontawesome, siFramer, siGit, siGithub, siGo, siGooglecloud, siGooglecolab, siGraphql, siGsap,
   siHtml5, siHuggingface, siJavascript, siJest, siJquery, siJupyter, siKaggle, siKeras, siKotlin,
   siKubernetes, siLangchain, siLaravel, siLinux, siMongodb, siMui, siMysql, siNeon, siNestjs, siNetlify,
   siNextdotjs, siNginx, siNodedotjs, siNpm, siNumpy, siOpencv, siPandas, siPhp, siPlotly, siPnpm,
@@ -134,6 +134,7 @@ const rows: [string[], SimpleIcon][] = [
   [["pnpm"], siPnpm],
   [["Yarn"], siYarn],
   [["Figma"], siFigma],
+  [["Font Awesome"], siFontawesome],
   [["WordPress"], siWordpress],
   [["Shopify"], siShopify],
 ]
