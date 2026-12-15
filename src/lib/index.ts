@@ -9,6 +9,7 @@ import { cuiGrades } from "./projects/cui-grades";
 import { pydp } from "./projects/pydp";
 import { teamPlanner } from "./projects/team-planner";
 import { htmlPortfolios } from "./projects/html-portfolios";
+import { codeplay } from "./projects/codeplay";
 
 export type RichTextNode =
   | { type: "text"; value: string }
@@ -118,6 +119,7 @@ const allProjects: Project[] = [
   furqanPortfolio,
   portfolioProject,
   havePortfolio,
+  codeplay,
 ]
 
 /* the main portfolio site, and its contact section */
