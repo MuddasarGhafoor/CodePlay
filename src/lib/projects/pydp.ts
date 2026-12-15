@@ -21,7 +21,7 @@ export const pydp: Project = {
   ],
 
   date: "2026-12-09",
-  category: "Web App",
+  category: "Website",
   role: "Frontend",
   status: "completed",
 
