@@ -10,6 +10,7 @@ import { pydp } from "./projects/pydp";
 import { teamPlanner } from "./projects/team-planner";
 import { htmlPortfolios } from "./projects/html-portfolios";
 import { codeplay } from "./projects/codeplay";
+import { personalPortfolio } from "./projects/personal-portfolio";
 
 export type RichTextNode =
   | { type: "text"; value: string }
@@ -120,6 +121,7 @@ const allProjects: Project[] = [
   portfolioProject,
   havePortfolio,
   codeplay,
+  personalPortfolio,
 ]
 
 /* the main portfolio site, and its contact section */
